@@ -1,0 +1,3044 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Scratch Arena</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#152739;color:#fff5dc;font: bold 16px system-ui,sans-serif;user-select:none}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer;background:#344961;border:2px solid #111d30;border-radius:8px;padding:11px 16px;box-shadow:inset 0 2px #ffffff29,0 3px #101a29;transition:.14s}button:hover{filter:brightness(1.14);transform:translateY(-2px)}button:active{transform:translateY(2px)}button:disabled{cursor:auto;filter:grayscale(.7) brightness(.68);transform:none}.primary{background:#ffb732;color:#332131;box-shadow:inset 0 3px #ffe68b,inset 0 -4px #df782e,0 4px #111c30}.sea{background:#137d91}.danger{background:#a94743}input{background:#102033;border:1px solid #698091;border-radius:6px;padding:10px;width:100%;min-width:0;accent-color:#ffc445}h1,h2,h3,p{margin:0}h2,h3{letter-spacing:-.04em}h2{font-size:30px}p,small{color:#bbccd6;font-size:14px;font-weight:550;line-height:1.55}b,.gold{color:#ffcb5b}#sky,#shade,#app,#match{position:fixed;inset:0;width:100%;height:100%}#shade{background:linear-gradient(90deg,#101e32f5 0%,#162941c9 24%,transparent 56%),linear-gradient(0deg,#122033c7,transparent 18%)}#app{overflow:auto}header,.row{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}header{padding:15px 4%;background:#132337ef;border-bottom:2px solid #080f1d;position:relative;z-index:2}header button{padding:8px 12px;font-size:14px}header span{padding:6px 11px;background:#0c1c2c;border-radius:5px;font-size:14px}.stack{display:grid;gap:13px}.home{width:clamp(304px,32vw,433px);margin-left:7%;min-height:calc(100dvh - 82px);align-content:center;padding:32px 0}.home button{font-size:19px;min-height:54px}.home .primary{font-size:24px;min-height:65px}.home .row button{flex:1}.brand{font:1000 clamp(53px,5.7vw,82px)/.84 'Arial Black',system-ui;letter-spacing:-.075em;transform:rotate(-5deg) skew(-7deg);color:#fff4d3;text-align:center;-webkit-text-stroke:7px #15213a;paint-order:stroke fill;text-shadow:0 7px #15213a,0 10px #10203175;margin:0 0 26px}.brand strong{color:#ffbd37;font-size:1.28em}.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#ffda88}.panel{margin:4vh auto;padding:24px;width:min(94%,850px);background:#1b2d42;border:2px solid #101d30;border-top:4px solid #7297a7;box-shadow:0 10px 40px #12203677;border-radius:10px}.thin{max-width:495px}.block{background:#112336;padding:14px;border-radius:7px}.grid{display:grid;grid-template-columns:repeat(8,1fr);gap:9px}.card{display:block;position:relative;padding:0;border:3px solid #94a7b5;min-width:0;overflow:visible;box-shadow:0 3px #0b1725;background:#162334}.card canvas{width:100%;display:block;border-radius:5px 5px 0 0}.card span{display:block;font-size:clamp(10px,1.2vw,13px);padding:4px 0;letter-spacing:-.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.card i{position:absolute;top:-5px;left:-5px;background:#734abd;color:white;border:2px solid #e7c6ff;border-radius:50%;font:bold 16px/22px system-ui;width:26px;text-align:center}.card em{position:absolute;right:2px;top:2px;font:800 11px system-ui;color:white;padding:1px 3px;background:#132239bb;border-radius:4px}.Epic{border-color:#c288ff}.Legendary{border-color:#ffd466}.Rare{border-color:#53c9ff}.chosen{outline:3px solid #fff7a7;transform:translateY(-5px)}.dim{opacity:.47}.detail{display:grid;grid-template-columns:108px 1fr;gap:16px;align-items:center}.detail canvas{width:100%;border-radius:6px}#match{display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(120deg,#102134 0 16px,#132538 16px 32px);touch-action:none}#match[hidden], [hidden]{display:none!important}#field{height:100%;width:auto;max-width:100%;aspect-ratio:18/28;box-shadow:0 0 0 5px #735541,0 0 0 8px #b3936c}#hud{width:290px;margin-left:26px;gap:16px}#hud .grid{grid-template-columns:1fr 1fr;gap:14px}#hand .card span{font-size:14px}#clock{font-size:30px}#bar{height:17px;background:#0d1629;border:2px solid #10172c;position:relative;border-radius:5px;overflow:hidden}#bar div{height:100%;background:#bc77ed;box-shadow:inset 0 3px #efb5ff;transition:width .15s}#bar:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 2px),#25193b 0 10%)}#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#112234f2;padding:10px 16px;border-radius:6px;pointer-events:none;z-index:9;text-align:center}#toast:empty{display:none}#overlay{position:fixed;inset:0;background:#091627ad;display:grid;align-content:center;z-index:5;overflow:auto}#overlay .panel{animation:pop .35s both}@keyframes pop{from{transform:scale(.72) rotate(-3deg);opacity:0}}#code{font-size:32px;letter-spacing:.15em}progress{width:100%;accent-color:#ffc254}.spread>*{flex:1}
+@media(max-width:800px){.grid{grid-template-columns:repeat(4,1fr)}.panel{padding:14px;margin:12px auto}.home{margin-left:4%}.detail{grid-template-columns:72px 1fr}header{padding:8px 3%}header button,header span{font-size:12px;padding:6px}header .row{gap:5px}.row{gap:6px}.card span{font-size:11px}}
+@media(max-aspect-ratio:1/1){#shade{background:linear-gradient(0deg,#0f2035 3%,#142841dd 31%,transparent 63%)}.home{width:min(89%,415px);margin:auto;min-height:calc(100dvh - 65px);padding:12px 0 24px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px}.brand{margin:14px auto auto;font-size:clamp(40px,10vw,63px)}.home button{min-height:46px;font-size:17px}.home .primary{min-height:53px;font-size:20px}#match{flex-direction:column;gap:8px}#field{height:min(calc(100dvh - 198px),155.55vw);max-height:155.55vw}#hud{width:min(95%,465px);margin:0;gap:6px}#hud .grid{grid-template-columns:repeat(4,1fr);gap:9px}#hand .card canvas{height:clamp(47px,8dvh,74px);object-fit:cover}#hand .card span{font-size:11px;padding:1px}#clock{font-size:19px}#hud button:not(.card){padding:5px 10px}#hud small,#hud p{font-size:11px}#hud #hint{display:none}}
+@media(min-aspect-ratio:1/1) and (max-height:650px){#hud{width:min(36vw,300px);gap:7px}#hand .card canvas{height:18vh;object-fit:cover}#hud #hint{display:none}#hud button:not(.card){padding:4px}#clock{font-size:18px}#hand .card span{font-size:11px;padding:1px}}
+#overlay.won .panel{border-top-color:#ffcb53}#overlay.won h2{font-size:44px;animation:pop .5s both}#overlay.lost .panel{border-top-color:#ac7890}
+@media(max-height:470px) and (orientation:landscape){.home{padding:14px 0;gap:7px}.brand{font-size:38px;margin-bottom:12px}.home button,.home .primary{min-height:34px;font-size:16px;padding:8px}.home{min-height:calc(100dvh - 58px)}}
+
+#partner button{font-size:13px;padding:6px 8px}#partner{flex-wrap:nowrap}
+@media(max-aspect-ratio:1/1){#match.pairs #field{height:min(calc(100dvh - 232px),155.55vw)}}
+@media(min-aspect-ratio:1/1) and (max-height:500px){#match.pairs .card canvas{height:14vh}}
+#overlay .reveal{grid-template-columns:repeat(4,minmax(0,1fr));display:grid;gap:8px}
+.reveal div{animation:pop .35s both;text-align:center;font-size:12px}
+.reveal canvas{width:100%;border-radius:6px;border:2px solid #ffcb53}
+</style>
+<canvas id=sky></canvas><div id=shade></div><main id=app></main>
+<section id=match hidden><canvas id=field width=720 height=1120></canvas><aside id=hud class=stack>
+<div class=row><strong id=clock></strong><small id=net></small><button onclick="exitMatch()">Exit</button></div>
+<div id=partner hidden class=row><button onclick="send({a:'signal',x:4})">← Left</button><small id=ally></small><button onclick="send({a:'signal',x:14})">Right →</button></div>
+<p id=hint>Choose a card, then tap the arena. Keys 1–4 also select cards.</p>
+<div class=row id=energyRow><b id=energy></b><small id=next></small></div><div id=bar><div></div></div><div id=hand class=grid></div>
+</aside></section><div id=overlay hidden></div><div id=toast></div>
+<script>
+'use strict';
+const C = {},
+  clamp = (n, a, b) => Math.max(a, Math.min(n, b)),
+  dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y),
+  pick = (a) => a[Math.floor(Math.random() * a.length)];
+function card(
+  k,
+  name,
+  color,
+  cost,
+  hp,
+  dmg,
+  cd,
+  speed,
+  range,
+  info,
+  flags = '',
+  rarity = 'Rare',
+) {
+  C[k] = {
+    k,
+    name,
+    color: '#' + color,
+    cost,
+    hp,
+    dmg,
+    cd,
+    speed,
+    range,
+    info,
+    flags,
+    rarity,
+  };
+}
+card(
+  'wave',
+  'Wave God',
+  '1ba7cd',
+  5,
+  1500,
+  150,
+  5,
+  1.5,
+  4,
+  'Piercing waves push 1.2 tiles. Death floods a 5-tile radius for 5s, slowing foes and speeding allies by 20%.',
+  'a',
+  'Legendary',
+);
+card(
+  'tide',
+  'Tide',
+  '317ee6',
+  4,
+  0,
+  140,
+  0,
+  0,
+  0,
+  'Sweeps 9 tiles toward the enemy, pushing 1.2 tiles. Each target takes one hit.',
+  's',
+);
+card(
+  'cat',
+  'Scratchy',
+  'ec7634',
+  3,
+  650,
+  70,
+  2.5,
+  2,
+  0.75,
+  'Claws refresh a 5s bleed, capped at 25 base damage per application. Then 5s immunity.',
+  '',
+  'Common',
+);
+card(
+  'tox',
+  'Skillet',
+  '81b533',
+  4,
+  350,
+  150,
+  5,
+  1.65,
+  2.8,
+  'Splash attack. Every 8s nearby foes burn for 50 every 2s over 6s.',
+);
+card(
+  'sea',
+  'Poseidon',
+  '5450b3',
+  5,
+  500,
+  50,
+  5,
+  1.7,
+  2,
+  'Every second strike deals 120. Opens a 4-tile rift for 15s, dealing 50 every 2.5s, up to 300.',
+  '',
+  'Legendary',
+);
+card(
+  'duck',
+  'Super Duck',
+  'f1a62a',
+  4,
+  450,
+  200,
+  3,
+  1.65,
+  1,
+  'Four 80 HP ducklings arrive after 2s and every 60s. They last 30s.',
+  '',
+  'Epic',
+);
+card(
+  'bird',
+  'Eagle',
+  'aa633d',
+  4,
+  550,
+  125,
+  2.3,
+  2.5,
+  1,
+  'Every fifth hit has a 25% chance to charge a stunning sonic boom. Drops slowing yolk on death.',
+  'af',
+  'Epic',
+);
+card(
+  'death',
+  'Death',
+  '575073',
+  5,
+  600,
+  110,
+  3,
+  2.45,
+  1,
+  '10% chance to reap a troop within 5 tiles with ≤700 max HP on entry. Heals 8% of victims’ max HP on strike kills.',
+  '',
+  'Legendary',
+);
+card(
+  'rock',
+  'Titan',
+  '928679',
+  5,
+  1400,
+  130,
+  5,
+  1.35,
+  1,
+  'Stomps at towers. Survives at 1 HP once, untargetable for 6s with +50 damage. Area hits still work.',
+  'b',
+  'Epic',
+);
+card(
+  'fire',
+  'FireWork',
+  'd44942',
+  3,
+  750,
+  90,
+  2,
+  1.6,
+  4.1,
+  'Ground only. Evolves with 450 HP, 125 damage and two 30-point rockets. Explodes on final defeat.',
+  'r',
+  'Epic',
+);
+card(
+  'mask',
+  'Voodoo',
+  '9549ac',
+  5,
+  850,
+  60,
+  0.5,
+  1.4,
+  3.1,
+  'Curse rises to 4× as HP falls, refreshed every 2s. Summons a laser witch who warps at 30% HP and leaves a tornado and void.',
+  'ar',
+  'Legendary',
+);
+card(
+  'z',
+  'Zombies',
+  '65976b',
+  5,
+  150,
+  70,
+  2.4,
+  1.55,
+  0.75,
+  'Six walkers share one quake. First survivor at ≤50 HP calls three hunters who favor heavy foes.',
+  '',
+);
+card(
+  'lime',
+  'Slime',
+  '68bb39',
+  2,
+  350,
+  100,
+  1,
+  1.75,
+  0.7,
+  'Leaves sticky goo and splits into two little slimes at 35% power.',
+  '',
+  'Common',
+);
+card(
+  'knight',
+  'Mirror Knight',
+  '719fba',
+  4,
+  890,
+  110,
+  1.8,
+  1.6,
+  1,
+  'Reflects 35% of direct projectile damage back at the shooter.',
+);
+card(
+  'ice',
+  'Frost Archer',
+  '5ac2dd',
+  3,
+  340,
+  68,
+  1.4,
+  1.6,
+  5,
+  'Three consecutive arrows on one foe freeze it for 1.5s.',
+  'ar',
+);
+card(
+  'eng',
+  'Goblin Engineer',
+  'ba8543',
+  4,
+  390,
+  65,
+  1.6,
+  1.6,
+  1,
+  'Builds a 24s anti-air sentry on deployment.',
+);
+card(
+  'ram',
+  'Thunder Ram',
+  '4976bf',
+  4,
+  780,
+  150,
+  2.6,
+  3.1,
+  1,
+  'Rushes buildings. First impact delivers 110 splash damage and a short stun.',
+  'b',
+);
+card(
+  'orb',
+  'Gravity Orb',
+  '8748c5',
+  3,
+  0,
+  35,
+  0,
+  0,
+  0,
+  'Pulls troops inward for 3s. Deals 35 damage each second.',
+  's',
+);
+card(
+  'guard',
+  'Guardian',
+  'd59239',
+  4,
+  800,
+  85,
+  2,
+  1.55,
+  1,
+  'Grants nearby allies a 180-point shield for 6s on arrival.',
+);
+card(
+  'copy',
+  'Mimic',
+  'd36178',
+  4,
+  400,
+  75,
+  1.6,
+  2,
+  1,
+  'Copies the last opposing troop at 80% HP and strength. Defaults to a melee fighter.',
+  '',
+  'Epic',
+);
+card(
+  'pho',
+  'Phoenix',
+  'eb5831',
+  5,
+  680,
+  115,
+  1.9,
+  2,
+  3.2,
+  'Leaves a fragile egg. Protect it for 5s to revive once.',
+  'afr',
+  'Legendary',
+);
+card(
+  'clock',
+  'Timekeeper',
+  '36958a',
+  3,
+  430,
+  62,
+  1.6,
+  1.55,
+  4,
+  'Enemies within 4 tiles attack 35% slower.',
+  'ar',
+);
+card(
+  'gen',
+  'Energy Mill',
+  'b960ad',
+  4,
+  650,
+  0,
+  0,
+  0,
+  0,
+  'Produces one energy every 6s for 38s. Defend it to profit.',
+  'h',
+);
+card(
+  'tur',
+  'Lookout',
+  '88755d',
+  3,
+  440,
+  65,
+  1.1,
+  0,
+  5.4,
+  'A sentry that targets ground and air for 24s.',
+  'har',
+);
+const keys = Object.keys(C),
+  starter = 'cat fire lime wave tide bird rock ice'.split(' ');
+card('baby', 'Duckling', 'f1bb32', 0, 80, 100, 2.7, 2, 0.65, '');
+card('tiny', 'Droplet', '76ca40', 0, 122.5, 35, 1, 2, 0.6, '');
+card('witch', 'Witch', 'a04bc6', 0, 310, 65, 1.5, 1.7, 4, '', 'ar');
+card('egg', 'Egg', 'ffd990', 0, 210, 0, 0, 0, 0, '', 'h');
+card('fort', 'Beacon', '477aaa', 0, 2700, 82, 1.2, 0, 6, '', 'har');
+card('king', 'Citadel', '446796', 0, 5000, 110, 1.3, 0, 6, '', 'har');
+card(
+  'shock',
+  'ShockWave',
+  '4769cb',
+  0,
+  5000,
+  150,
+  4,
+  0,
+  6,
+  'Stuns for 1s. Evolves with 3500 HP, 200 damage and 2s stun.',
+  'ha',
+);
+function fresh() {
+  return {
+    xp: 0,
+    gold: 0,
+    gems: 0,
+    wins: 0,
+    games: 0,
+    cups: 0,
+    deck: [...starter],
+    cards: Object.fromEntries(
+      keys.map((k) => [k, { lv: 1, xp: 0, dup: 0, uses: 0 }]),
+    ),
+    tower: false,
+    skin: 0,
+    skins: [0],
+    season: 0,
+  };
+}
+function level(p) {
+  return Math.min(50, 1 + Math.floor(p.xp / 180));
+}
+function cost(c) {
+  return [25 + c.lv * 5, 12 + c.lv * 2, Math.ceil(c.lv / 10)];
+}
+function edit(p, m) {
+  let c = keys.includes(m.k) && p.cards[m.k];
+  if (
+    m.a === 'deck' &&
+    Array.isArray(m.d) &&
+    m.d.length === 8 &&
+    new Set(m.d).size === 8 &&
+    m.d.every((k) => keys.includes(k))
+  )
+    p.deck = m.d;
+  if (m.a === 'tower' && p.wins >= 3) p.tower = !p.tower;
+  if (m.a === 'skin' && [0, 1, 2].includes(m.i)) {
+    if (!p.skins.includes(m.i) && p.gems >= 8) {
+      p.gems -= 8;
+      p.skins.push(m.i);
+    }
+    if (p.skins.includes(m.i)) p.skin = m.i;
+  }
+  if (c && m.a === 'path' && c.lv >= 15) c.path = m.i === 1 ? 1 : 2;
+  if (c && m.a === 'up') {
+    let [g, x, d] = cost(c);
+    if (c.lv < 50 && p.gold >= g && c.xp >= x && c.dup >= d) {
+      c.lv++;
+      c.xp -= x;
+      c.dup -= d;
+      p.gold -= g;
+    }
+  }
+  if (c && m.a === 'pack' && p.gold >= 20) {
+    p.gold -= 20;
+    c.dup++;
+    for (let i = 0; i < 3; i++) p.cards[pick(keys)].dup++;
+  }
+}
+function reward(p, q, won, ranked, draw) {
+  let day = Math.floor(Date.now() / 86400000),
+    week = Math.floor((day + 3) / 7),
+    month = new Date().toISOString().slice(0, 7);
+  if (p.day !== day) {
+    p.day = day;
+    p.daily = 0;
+  }
+  if (p.week !== week) {
+    p.week = week;
+    p.weekly = 0;
+  }
+  if (p.month !== month) {
+    p.month = month;
+    p.season = 0;
+  }
+  p.games++;
+  p.daily++;
+  p.season += won ? 3 : 1;
+  if (won) {
+    p.wins++;
+    p.weekly++;
+  }
+  p.xp += won ? 100 : 55;
+  p.gold += won ? 50 : 25;
+  p.gems += +won;
+  if (p.daily === 2) p.gold += 60;
+  if (won && p.weekly === 5) p.gems += 8;
+  if ([1, 10, 50].includes(p.wins) && won) p.gems += 3;
+  if (p.season % 10 < (won ? 3 : 1)) p.gems += 3;
+  if (ranked && !draw) p.cups = Math.max(0, p.cups + (won ? 25 : -12));
+  for (let k of p.deck) {
+    let c = p.cards[k];
+    c.xp += 5 + (q.used[k] || 0) * 3;
+    c.uses += q.used[k] || 0;
+    if (c.lv >= 5 && !c.master && c.uses >= 50) {
+      c.master = true;
+      p.gems += 4;
+    }
+  }
+  for (let i = 0; i < 4; i++) p.cards[pick(p.deck)].dup++;
+}
+class Match {
+  constructor(profiles) {
+    this.t = 0;
+    this.id = 0;
+    this.u = [];
+    this.z = [];
+    this.b = [];
+    this.events = [];
+    this.last = [];
+    this.groups = {};
+    this.towerDamage = [0, 0];
+    this.p = profiles.map((p, i) => ({
+      side: i % 2,
+      e: 5,
+      d: [...p.deck],
+      used: {},
+      p,
+    }));
+    for (let s of [0, 1])
+      for (let x of [4, 14, 9])
+        this.add(
+          x === 9
+            ? profiles.filter((_, i) => i % 2 === s).every((p) => p.tower)
+              ? 'shock'
+              : 'king'
+            : 'fort',
+          s,
+          x,
+          s ? (x === 9 ? 2 : 5) : x === 9 ? 26 : 23,
+          1,
+          { tower: true, r: x === 9 ? 1.25 : 1 },
+        );
+  }
+  fx(k, a, n = '', s = a.s) {
+    this.events.push({ k, x: a.x, y: a.y, n, s });
+  }
+  add(k, i, x, y, f = 1, opt = {}) {
+    let c = C[k],
+      u = {
+        id: ++this.id,
+        k,
+        i,
+        s: i % 2,
+        x,
+        y,
+        f,
+        h: c.hp * f,
+        max: c.hp * f,
+        r: c.flags.includes('h')
+          ? 0.72
+          : ['rock', 'wave'].includes(k)
+            ? 0.58
+            : 0.39,
+        cd: 0.48,
+        age: 0,
+        spec: k === 'duck' ? 2 : 0,
+        hits: 0,
+        m: 1,
+        ...opt,
+      };
+    this.u.push(u);
+    this.bound(u);
+    return u;
+  }
+  play(i, k, x, y) {
+    let p = this.p[i];
+    if (
+      this.end ||
+      !p ||
+      !keys.includes(k) ||
+      !Number.isFinite(x) ||
+      !Number.isFinite(y) ||
+      x < 0 ||
+      x > 18 ||
+      y < 0 ||
+      y > 28
+    )
+      return false;
+    let a = p.d.indexOf(k),
+      c = C[k],
+      s = p.side;
+    if (
+      a < 0 ||
+      a > 3 ||
+      p.e < c.cost ||
+      (!c.flags.includes('s') &&
+        ((s ? 28 - y : y) < 15 ||
+          this.u.some(
+            (u) =>
+              u.h > 0 &&
+              C[u.k].flags.includes('h') &&
+              dist(u, { x, y }) < u.r + 0.6,
+          )))
+    )
+      return false;
+    p.e -= c.cost;
+    p.d.push(...p.d.splice(a, 1));
+    p.used[k] = (p.used[k] || 0) + 1;
+    let l = p.p.cards[k],
+      f = 1 + 0.009 * (l.lv - 1),
+      v = { x, y, s, i, f, k };
+    this.fx('drop', v, k);
+    if (c.flags.includes('s') && l.path === 2) v.f *= 1.06;
+    if (k === 'tide')
+      this.shot(
+        v,
+        { x, y: y + (s ? 1 : -1) },
+        (140 + Math.min(1, l.lv - 1) * 10 + Math.max(0, l.lv - 2) * 1.2) *
+          (l.path === 2 ? 1.06 : 1),
+        9,
+        l.path === 1 ? 2.8 : 2.55,
+        1.2 + 0.01 * (l.lv - 1),
+      );
+    else if (k === 'orb') this.zone('orb', v, l.path === 1 ? 3.3 : 3, 3);
+    else {
+      if (k === 'copy' && this.last[1 - s]) {
+        k = this.last[1 - s];
+        f *= 0.8;
+      } else if (k !== 'copy' && !c.flags.includes('h')) this.last[s] = k;
+      let g = ++this.id;
+      for (let j = 0; j < (k === 'z' ? 6 : 1); j++) {
+        let u = this.add(
+          k,
+          i,
+          x + (k === 'z' ? (j % 3) - 1 : 0),
+          y + (j >= 3 ? 0.85 : 0),
+          f,
+          { g, lv: l.lv, skin: p.p.skin },
+        );
+        if (l.path === 1) u.h = u.max *= 1.06;
+        if (l.path === 2) {
+          u.f *= 1.06;
+          if (k === 'gen') u.fast = 1;
+        }
+        if (k === 'death' && Math.random() < 0.1) {
+          let e = this.near(u, 5).find(
+            (t) => !C[t.k].flags.includes('h') && t.max <= 700,
+          );
+          if (e) {
+            this.fx('Soul', e);
+            this.hit(e, e.h + (e.sh || 0), u);
+          }
+        }
+        if (k === 'guard')
+          for (let t of this.u)
+            if (!t.tower && t.s === s && dist(u, t) < 3.5) {
+              t.sh = 180;
+              t.until = this.t + 6;
+            }
+        if (k === 'eng') this.add('tur', i, x + 1, y, f);
+        if (k === 'mask') this.add('witch', i, x - 1, y, f);
+      }
+    }
+    return true;
+  }
+  bound(u) {
+    u.x = clamp(u.x, u.r, 18 - u.r);
+    u.y = clamp(u.y, u.r, 28 - u.r);
+    if (
+      Math.abs(u.y - 14) < 1 &&
+      !C[u.k].flags.includes('f') &&
+      Math.min(Math.abs(u.x - 4), Math.abs(u.x - 14)) > 1.16
+    )
+      u.y = u.y < 14 ? 13 : 15;
+  }
+  near(u, r) {
+    return this.u.filter((v) => v.h > 0 && v.s !== u.s && dist(v, u) <= r);
+  }
+  zone(k, u, r, d, x = u.x, y = u.y) {
+    this.z.push({ k, x, y, s: u.s, i: u.i, f: u.f, r, d, age: 0, seen: {} });
+    this.fx(k, { x, y, s: u.s });
+  }
+  stun(u, d) {
+    if (!C[u.k].flags.includes('h') && !(u.safe > this.t)) {
+      u.st = this.t + d;
+      u.safe = u.st + 0.8;
+    }
+  }
+  push(v, a, r) {
+    if (!C[v.k].flags.includes('h')) {
+      let d = dist(v, a) || 1;
+      v.dx = ((v.x - a.x) / d) * r;
+      v.dy = ((v.y - a.y) / d) * r;
+    }
+  }
+  hit(v, n, a, direct = false) {
+    if (!v || v.h <= 0) return;
+    if (v.tower && !a.tower)
+      n *= a.k === 'mask' ? 0.18 : ['tide', 'orb'].includes(a.k) ? 0.35 : 1;
+    let b = Math.min(v.sh || 0, n);
+    v.sh = (v.sh || 0) - b;
+    n -= b;
+    if (v.tower) this.towerDamage[1 - v.s] += Math.min(n, v.h);
+    v.h -= n;
+    v.hurt = this.t + 0.14;
+    if (n >= 5) this.fx('hit', v, Math.round(n));
+    let k = v.k;
+    if (v.h > 0) {
+      if (k === 'witch' && !v.warp && v.h <= v.max * 0.3) {
+        let e = this.near(v, 40)
+          .filter((e) => !C[e.k].flags.includes('h'))
+          .sort((a, b) => a.h - b.h)[0];
+        if (e) {
+          v.warp = 1;
+          this.fx('Warp', v);
+          v.x = e.x;
+          v.y = e.y;
+          this.fx('Warp', v);
+        }
+      }
+      if (k === 'z' && !v.child && v.h <= 50 * v.f && !this.groups['z' + v.g]) {
+        this.groups['z' + v.g] = 1;
+        this.fx('Rise', v);
+        for (let j = -1; j <= 1; j++)
+          this.add('z', v.i, v.x + j, v.y, v.f, { child: 1, g: v.g });
+      }
+      return;
+    }
+    if (!v.ev && ['rock', 'fire', 'shock'].includes(k)) {
+      v.ev = 1;
+      this.fx('Evolve', v, k);
+      v.cd = 0.25;
+      if (k === 'rock') {
+        v.h = 1;
+        v.inv = this.t + 6;
+      } else {
+        v.h = v.max = (k === 'shock' ? 3500 : 450) * v.f;
+        if (k === 'shock') for (let e of this.near(v, 40)) this.stun(e, 2.5);
+      }
+      return;
+    }
+    if (a.k === 'death' && direct && a.h > 0 && !C[k].flags.includes('h')) {
+      a.h = Math.min(a.max, a.h + v.max * 0.08);
+      this.fx('Harvest', a);
+    }
+    this.fx(v.tower ? 'ruin' : 'fall', v, k);
+    if (v.tower && k !== 'fort') this.finish(1 - v.s);
+    if (k === 'wave') this.zone('flood', v, 5, 5);
+    if (k === 'bird') {
+      this.zone('yolk', v, 2.4, 5);
+      this.fx('crack', v);
+    }
+    if (k === 'witch') {
+      this.zone('twist', v, 2, 3);
+      this.zone('void', v, 2, 10);
+    }
+    if (k === 'fire') this.blast(v, 2, 50);
+    if (k === 'lime')
+      for (let j of [-1, 1]) this.add('tiny', v.i, v.x + j * 0.5, v.y, v.f);
+    if (k === 'pho' && !v.rev) this.add('egg', v.i, v.x, v.y, v.f);
+  }
+  blast(u, r, n, st = 0, push = 0) {
+    this.fx(['z', 'rock', 'ram'].includes(u.k) ? 'quake' : 'burst', u, r);
+    for (let v of this.near(u, r)) {
+      this.hit(v, n * u.f, u);
+      if (st) this.stun(v, st);
+      if (push) this.push(v, u, push);
+    }
+  }
+  shot(u, v, n, len = 0, r = 0, push = 0, offset = 0) {
+    let d = dist(u, v) || 1;
+    this.b.push({
+      id: ++this.id,
+      k: u.k,
+      s: u.s,
+      x: u.x + offset,
+      y: u.y,
+      dx: (v.x - u.x) / d,
+      dy: (v.y - u.y) / d,
+      n,
+      len,
+      r,
+      push,
+      u,
+      v,
+      seen: {},
+    });
+  }
+  project(b) {
+    let { u, v, k } = b;
+    if (b.len) {
+      let step = k === 'tide' ? 0.42 : 0.34;
+      b.x += b.dx * step;
+      b.y += b.dy * step;
+      b.len -= step;
+      for (let e of this.near(b, b.r + 1))
+        if (
+          !b.seen[e.id] &&
+          Math.abs((e.x - b.x) * b.dx + (e.y - b.y) * b.dy) < 0.6 &&
+          Math.abs((e.x - b.x) * b.dy - (e.y - b.y) * b.dx) < b.r
+        ) {
+          b.seen[e.id] = 1;
+          this.hit(e, b.n, u);
+          this.push(e, { x: e.x - b.dx, y: e.y - b.dy }, b.push);
+        }
+      return b.len > 0;
+    }
+    if (v.h <= 0 || v.inv > this.t) return false;
+    let d = dist(b, v),
+      step = k === 'witch' ? 1.4 : 0.63;
+    if (d > step) {
+      b.x += ((v.x - b.x) * step) / d;
+      b.y += ((v.y - b.y) * step) / d;
+      return true;
+    }
+    this.hit(v, b.n, u, true);
+    if (k === 'ice') {
+      u.chain = u.prev === v.id ? u.chain + 1 : 1;
+      u.prev = v.id;
+      if (u.chain >= 3) {
+        this.stun(v, 1.5);
+        u.chain = 0;
+      }
+    }
+    if (v.k === 'knight') this.hit(u, b.n * 0.35, v);
+    return false;
+  }
+  zones() {
+    for (let u of this.u) {
+      u.speed = 1;
+      u.rate = 1;
+      u.slow = 0;
+      if (u.until < this.t) u.sh = 0;
+    }
+    for (let z of this.z) {
+      z.age++;
+      let { k, r } = z;
+      for (let v of this.u) {
+        if (
+          v.h <= 0 ||
+          dist(z, v) > r ||
+          (k === 'rift' && Math.abs(v.x - z.x) > 1)
+        )
+          continue;
+        if (z.s === v.s) {
+          if (k === 'flood') v.speed = v.rate = 1.2;
+          continue;
+        }
+        if (k === 'flood' || k === 'goo')
+          v.speed = Math.min(v.speed, k === 'goo' ? 0.75 : 0.65);
+        if (k === 'yolk') v.slow = 0.2;
+        if (k === 'orb') this.push(v, z, -Math.min(0.2, dist(z, v)));
+        if (k === 'void' && !z.seen[v.id]) {
+          z.seen[v.id] = 1;
+          this.hit(v, 75, z);
+        }
+        if (k === 'rift' && !(v.rift > this.t) && !(z.seen[v.id] >= 6)) {
+          v.rift = this.t + 2.49;
+          z.seen[v.id] = (z.seen[v.id] || 0) + 1;
+          this.hit(v, 50, z);
+        }
+        if (z.age % 20 === 0 && ['twist', 'yolk', 'orb'].includes(k))
+          this.hit(v, k === 'twist' ? 15 : k === 'orb' ? 35 * z.f : 25, z);
+      }
+    }
+    for (let u of this.u)
+      if (u.k === 'clock' && u.h > 0)
+        for (let v of this.near(u, 4)) v.rate = 0.65;
+    this.z = this.z.filter((z) => z.age < z.d * 20);
+  }
+  act(u) {
+    let { k, i, x, y, s, f } = u,
+      c = C[k],
+      now = this.t;
+    u.age++;
+    u.walk = false;
+    if (u.bleed && u.age % 2 === 0 && now <= u.bleed && u.left > 0) {
+      let n = Math.min(u.left, u.tick);
+      u.left -= n;
+      this.hit(u, n, { k: 'bleed' });
+    }
+    if (u.burn && now >= u.burn) {
+      this.hit(u, 50, { k: 'burn' });
+      u.burn = --u.burns ? now + 2 : 0;
+    }
+    if (u.h <= 0) return;
+    if (u.dx || u.dy) {
+      u.x += u.dx * 0.35;
+      u.y += u.dy * 0.35;
+      u.dx *= 0.65;
+      u.dy *= 0.65;
+      this.bound(u);
+      if (Math.abs(u.dx) + Math.abs(u.dy) < 0.001) u.dx = u.dy = 0;
+      x = u.x;
+      y = u.y;
+    }
+    if (k === 'egg' && u.age >= 100) {
+      u.h = 0;
+      this.add('pho', i, x, y, f, { rev: 1 });
+      this.fx('Revive', u);
+      return;
+    }
+    if (u.age >= ({ tur: 480, baby: 600, gen: 760 }[k] || Infinity)) {
+      u.h = 0;
+      this.fx('fall', u, k);
+      return;
+    }
+    if (u.st > now) return;
+    u.cd -= 0.05 * u.rate;
+    u.spec -= 0.05;
+    if (k === 'gen' && u.age % (u.fast ? 108 : 120) === 0) {
+      this.p[i].e = Math.min(10, this.p[i].e + 1);
+      this.fx('+1', u);
+    }
+    if (!c.dmg) return;
+    if (k === 'mask' && u.spec <= 0) {
+      u.m = 1 + 3 * clamp(1 - u.h / u.max, 0, 1);
+      u.spec = 2;
+    }
+    if (k === 'lime' && u.spec <= 0) {
+      this.zone('goo', u, 0.85, 2);
+      u.spec = 0.55;
+    }
+    if (k === 'duck' && u.spec <= 0) {
+      for (let j = 0; j < 4; j++)
+        this.add('baby', i, x + (j % 2 ? 1 : -1), y + (j > 1 ? 1 : -1), f);
+      u.spec = 60;
+      this.fx('Flock', u);
+    }
+    if (u.boom) {
+      if (now >= u.boom) {
+        this.blast(u, 3, 100, 2, 1.2);
+        u.boom = 0;
+      }
+      return;
+    }
+    let v = null,
+      best = Infinity;
+    for (let e of this.u) {
+      let flags = C[e.k].flags;
+      if (
+        e.h <= 0 ||
+        s === e.s ||
+        e.inv > now ||
+        (flags.includes('f') && !c.flags.includes('a')) ||
+        (c.flags.includes('b') && !flags.includes('h'))
+      )
+        continue;
+      let d = dist(u, e) - e.r;
+      if (
+        !e.tower &&
+        d <= (u.target === e.id ? 7 : 5.6) &&
+        !u.tower &&
+        u.child &&
+        e.max >= 500
+      )
+        d -= 3;
+      else if (!e.tower && d > Math.max(c.range + 1, 6)) continue;
+      let score =
+        d -
+        (u.target === e.id && (!c.flags.includes('h') || d <= c.range)
+          ? 1.35
+          : 0);
+      if (score < best) {
+        best = score;
+        v = e;
+      }
+    }
+    if (!v) return;
+    u.target = v.id;
+    u.angle = Math.atan2(v.y - y, v.x - x);
+    let d = dist(u, v);
+    if (d > (k === 'tox' ? 3 : c.range + v.r)) {
+      if (!c.speed) return;
+      let tx = v.x,
+        ty = v.y;
+      if (
+        !c.flags.includes('f') &&
+        (y - 14) * (ty - 14) <= 0 &&
+        Math.abs(y - 14) >= 0.95
+      ) {
+        tx =
+          Math.abs(x - 4) + Math.abs(v.x - 4) <=
+          Math.abs(x - 14) + Math.abs(v.x - 14)
+            ? 4
+            : 14;
+        if (Math.abs(x - tx) > 1) ty = y < 14 ? 12.7 : 15.3;
+        else ty = y < 14 ? 15.4 : 12.6;
+      } else if (Math.abs(y - 14) < 1 && !c.flags.includes('f')) {
+        tx = x < 9 ? 4 : 14;
+        ty = ty < 14 ? 12.6 : 15.4;
+      }
+      let a = Math.atan2(ty - y, tx - x),
+        step = ((k === 'ram' && u.ram ? 1.5 : c.speed) * u.speed - u.slow) / 20;
+      if (!c.flags.includes('f')) {
+        for (let obstacle of this.u) {
+          if (
+            obstacle === v ||
+            !C[obstacle.k].flags.includes('h') ||
+            obstacle.h <= 0
+          )
+            continue;
+          let dx = obstacle.x - x,
+            dy = obstacle.y - y,
+            forward = dx * Math.cos(a) + dy * Math.sin(a),
+            cross = dy * Math.cos(a) - dx * Math.sin(a),
+            margin = obstacle.r + u.r;
+          if (
+            forward > 0 &&
+            forward < margin + 0.65 &&
+            Math.abs(cross) < margin
+          ) {
+            a -=
+              (cross >= 0 ? 1 : -1) *
+              Math.min(
+                1.28,
+                Math.atan2(
+                  margin - Math.abs(cross) + 0.22,
+                  Math.max(0.08, forward - margin * 0.66),
+                ),
+              );
+            break;
+          }
+        }
+      }
+      u.x += Math.cos(a) * step;
+      u.y += Math.sin(a) * step;
+      u.walk = true;
+      this.bound(u);
+      return;
+    }
+    if (u.cd > 0) return;
+    if (k === 'cat') this.fx('claws', v);
+    if (k === 'shock' || k === 'witch')
+      this.events.push({ k: 'beam', x, y, s, n: [v.x, v.y, k] });
+    u.hits++;
+    u.at = now;
+    u.cd = k === 'fire' && u.ev ? 3 : c.cd;
+    let n =
+      (k === 'fire' && u.ev
+        ? 125
+        : k === 'shock' && u.ev
+          ? 200
+          : k === 'sea' && u.hits % 2 === 0
+            ? 120
+            : c.dmg) *
+        f *
+        u.m +
+      (u.inv > now ? 50 : 0);
+    if (['wave', 'shock', 'sea', 'fire', 'witch'].includes(k))
+      this.fx('cast', u, k);
+    if (k === 'wave') this.shot(u, v, n, 6, 1.35, 1.2);
+    else if (c.flags.includes('r')) {
+      this.shot(u, v, n);
+      if (k === 'fire' && u.ev)
+        for (let j of [-1, 1]) this.shot(u, v, 30 * f, 0, 0, 0, j * 0.65);
+    } else if (k === 'tox') {
+      this.blast(u, 3, 150);
+      if (u.spec <= 0) {
+        u.spec = 8;
+        this.zone('toxin', u, 3, 1);
+        for (let e of this.near(u, 3)) {
+          if (!e.burn) e.burn = now + 2;
+          e.burns = 3;
+        }
+      }
+    } else this.hit(v, n, u, true);
+    if (k === 'shock') {
+      this.stun(v, u.ev ? 2 : 1);
+      this.fx('burst', v, 1.5);
+    }
+    if (k === 'cat' && (!v.bleed || v.bleed >= now || now >= v.bleed + 5)) {
+      v.bleed = now + 5;
+      v.tick = 1 + Math.floor((u.lv || 1) / 12);
+      v.left = 25 * v.tick;
+    }
+    if (k === 'bird' && u.hits % 5 === 0 && Math.random() < 0.25) {
+      u.boom = now + 2;
+      this.fx('Sonic', u);
+    }
+    if (k === 'sea' && u.spec <= 0) {
+      this.zone('rift', u, 2, 15, x, y + (s ? 2 : -2));
+      u.spec = 15;
+    }
+    if (k === 'ram' && !u.ram) {
+      u.ram = 1;
+      this.blast(u, 2, 110, 1);
+    }
+    if (v.tower && (k === 'rock' || k === 'z') && !this.groups[u.g]) {
+      this.groups[u.g] = 1;
+      this.blast(u, 2, k === 'z' ? 85 : 50);
+    }
+  }
+  finish(w) {
+    if (!this.end) this.end = { w, t: this.t };
+  }
+  score() {
+    return [0, 1].map((s) =>
+      this.u.reduce(
+        (a, u) =>
+          a + (u.tower && u.s === s && u.h > 0 ? 100000 + Math.ceil(u.h) : 0),
+        0,
+      ),
+    );
+  }
+  step() {
+    if (this.end) return;
+    this.t = Math.round((this.t + 0.05) * 20) / 20;
+    for (let p of this.p)
+      p.e = Math.min(
+        10,
+        p.e + (this.t >= 270 ? 3 : this.t >= 120 ? 2 : 1) / 54,
+      );
+    this.zones();
+    this.b = this.b.filter((b) => this.project(b));
+    for (let u of [...this.u]) if (u.h > 0) this.act(u);
+    this.u = this.u.filter((u) => u.h > 0);
+    for (let a of this.u)
+      if (C[a.k].speed)
+        for (let b of this.u) {
+          if (
+            a === b ||
+            C[a.k].flags.includes('f') !== C[b.k].flags.includes('f')
+          )
+            continue;
+          let d = dist(a, b),
+            gap = (a.r + b.r) * 0.88 - d;
+          if (gap > 0) {
+            let t = d ? Math.atan2(a.y - b.y, a.x - b.x) : a.id;
+            a.x += Math.cos(t) * gap * 0.5;
+            a.y += Math.sin(t) * gap * 0.5;
+            this.bound(a);
+          }
+        }
+    if (this.t >= 180) {
+      let [a, b] = this.score();
+      if (Math.floor(a / 1e5) !== Math.floor(b / 1e5) || this.t >= 300)
+        this.finish(a === b ? -1 : a > b ? 0 : 1);
+    }
+  }
+  state() {
+    return {
+      t: this.t,
+      u: this.u,
+      z: this.z.map(({ seen, ...z }) => z),
+      b: this.b.map(({ u, v, seen, ...b }) => b),
+      fx: this.events.splice(0),
+      end: this.end,
+      score: this.score(),
+      summary: this.end
+        ? [0, 1].map((side) => {
+            const team = this.p.filter((p) => p.side === side);
+            const uses = team.flatMap((p) => Object.entries(p.used));
+            return {
+              damage: Math.round(this.towerDamage[side]),
+              cards: uses.reduce((n, [k, v]) => n + v, 0),
+              energy: uses.reduce((n, [k, v]) => n + C[k].cost * v, 0),
+            };
+          })
+        : undefined,
+    };
+  }
+}
+if (typeof module !== 'undefined')
+  module.exports = { Match, fresh, edit, reward, keys, C };
+
+let ctx,
+  T = 0;
+const ink = '#172139',
+  cream = '#fff1cb',
+  gold = '#ffbf37',
+  red = '#ee5648',
+  blue = '#299be1',
+  teal = '#43e5d6',
+  violet = '#c981ff',
+  white = '#fff',
+  dark = '#353652',
+  team = [blue, red];
+function draw(p, c, b, o = ink) {
+  ctx.fillStyle = c;
+  ctx.fill(p);
+  if (b) {
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = b;
+    ctx.strokeStyle = o;
+    ctx.stroke(p);
+  }
+}
+function oval(x, y, w, h, c, b, o) {
+  let p = new Path2D();
+  p.ellipse(x, y, w, h, 0, 0, 7);
+  draw(p, c, b, o);
+}
+function box(x, y, w, h, c, b, r = 0) {
+  let p = new Path2D();
+  p.roundRect(x, y, w, h, r);
+  draw(p, c, b);
+}
+function poly(c, b, ...a) {
+  let p = new Path2D();
+  p.moveTo(a[0], a[1]);
+  for (let i = 2; i < a.length; i += 2) p.lineTo(a[i], a[i + 1]);
+  p.closePath();
+  draw(p, c, b);
+}
+function line(c, b, ...a) {
+  ctx.beginPath();
+  ctx.moveTo(a[0], a[1]);
+  for (let i = 2; i < a.length; i += 2) ctx.lineTo(a[i], a[i + 1]);
+  ctx.lineCap = 'round';
+  ctx.lineWidth = b;
+  ctx.strokeStyle = c;
+  ctx.stroke();
+}
+function at(x, y, s, fn, a = 0, sy = s) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(a);
+  ctx.scale(s, sy);
+  fn();
+  ctx.restore();
+}
+function label(str, x, y, size, c = white, b = 0) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(size / 50, size / 50);
+  x = y = 0;
+  b *= 50 / size;
+  ctx.textAlign = 'center';
+  ctx.font = '900 50px sans-serif';
+  ctx.lineJoin = 'round';
+  if (b) {
+    ctx.lineWidth = b;
+    ctx.strokeStyle = ink;
+    ctx.strokeText(str, x, y);
+  }
+  ctx.fillStyle = c;
+  ctx.fillText(str, x, y);
+  ctx.restore();
+}
+function star(x, y, r, c = gold) {
+  poly(
+    c,
+    0,
+    x,
+    y - r,
+    x + r * 0.24,
+    y - r * 0.25,
+    x + r,
+    y,
+    x + r * 0.24,
+    y + r * 0.25,
+    x,
+    y + r,
+    x - r * 0.24,
+    y + r * 0.25,
+    x - r,
+    y,
+    x - r * 0.24,
+    y - r * 0.25,
+  );
+}
+function crown(x, y, s) {
+  at(x, y, s, () => {
+    poly(gold, 3, -19, -13, -8, -5, 0, -19, 9, -5, 19, -13, 15, 6, -15, 6);
+    line(cream, 3, -12, 0, 12, 0);
+    star(0, -4, 6, red);
+  });
+}
+function fort(k, col, ev) {
+  box(-36, -14, 72, 53, '#868cab', 4, 5);
+  box(-30, -14, 49, 49, '#e4d3ad');
+  box(-30, 11, 49, 5, '#c0b397');
+  for (let j of [-1, 1]) {
+    box(j * 30 - 8, -22, 16, 56, '#b4b3b8', 3, 3);
+    box(j * 30 - 11, -24, 22, 13, cream, 3);
+    poly(col, 3, j * 30 - 14, -24, j * 30, -45, j * 30 + 14, -24);
+  }
+  box(-13, 7, 26, 33, ink, 2, 11);
+  line(gold, 2, -6, 18, -6, 35);
+  line(gold, 2, 5, 18, 5, 35);
+  box(-30, -28, 60, 26, cream, 4, 3);
+  box(-25, -21, 50, 9, ink);
+  if (k !== 'fort') {
+    poly(col, 4, -33, -26, -14, -47, 14, -47, 33, -26);
+    crown(0, -40, 1);
+  }
+  if (k === 'shock') {
+    for (let j of [-1, 1]) {
+      oval(j * 9, -16, 6, 3, ev ? gold : teal);
+      box(j * 39 - 10, -7, 20, 26, ev ? gold : col, 3, 6);
+    }
+  } else oval(0, -14, 10, 9, dark, 3);
+  poly(col, 3, -14, -6, 14, -6, 12, 7, 0, 14, -12, 7);
+  star(0, 2, 8, gold);
+}
+function actor(
+  k,
+  s = 0,
+  id = 1,
+  ev = false,
+  walk = false,
+  swing = 0,
+  skin = 0,
+) {
+  let c = C[k].color,
+    t = T * 5 + id,
+    b = Math.sin(t),
+    step = walk ? Math.sin(t * 3) * 7 : 0,
+    accent = [team[s], gold, '#e67cff'][skin],
+    bird = ['bird', 'pho'].includes(k),
+    duck = ['duck', 'baby'].includes(k),
+    robe = ['death', 'witch', 'mask', 'clock', 'ice'].includes(k),
+    rock = k === 'rock',
+    water = k === 'wave' || k === 'sea';
+  if (['king', 'fort', 'shock'].includes(k)) return fort(k, team[s], ev);
+  if (k === 'tide') {
+    for (let j = 0; j < 3; j++)
+      at(j * 18 - 27, 18 - j * 14, 1, () => {
+        poly(
+          [blue, '#26cada', teal][j],
+          3,
+          -23,
+          10,
+          -12,
+          -15,
+          2,
+          -29,
+          21,
+          -31,
+          32,
+          -20,
+          17,
+          -22,
+          10,
+          -14,
+          16,
+          -3,
+          31,
+          6,
+          4,
+          14,
+        );
+        line(white, 5, -17, -10, 1, -29, 22, -29, 29, -22);
+      });
+    return;
+  }
+  if (k === 'orb') {
+    for (let j = 0; j < 6; j++)
+      at(
+        0,
+        0,
+        1,
+        () => poly(violet, 2, -7, -19, 0, -42, 15, -31, 25, -9, 7, -24),
+        T + j * 1.047,
+      );
+    oval(0, 0, 21, 21, ink, 4, violet);
+    star(0, 0, 16, white);
+    return;
+  }
+  if (k === 'egg') {
+    oval(0, 6, 25, 35, cream, 4);
+    star(0, 0, 15, gold);
+    return;
+  }
+  if (k === 'gen' || k === 'tur') {
+    box(-31, -16, 62, 53, '#ab6c46', 4, 6);
+    for (let j of [-1, 1]) box(j * 25 - 6, -18, 12, 52, gold, 3);
+    box(-36, -22, 72, 18, accent, 4, 4);
+    if (k === 'gen')
+      at(
+        0,
+        -14,
+        1,
+        () => {
+          for (let i = 0; i < 4; i++)
+            at(
+              0,
+              0,
+              1,
+              () => poly(cream, 3, 0, 0, -5, -38, 13, -38, 12, -9),
+              (i * Math.PI) / 2,
+            );
+          oval(0, 0, 10, 10, violet, 3);
+        },
+        T,
+      );
+    else {
+      oval(0, -21, 23, 19, dark, 4);
+      box(4, -27, 36, 17, '#728198', 4, 3);
+      oval(39, -19, 6, 10, ink);
+    }
+    star(0, 15, 11, gold);
+    return;
+  }
+  if (k === 'lime' || k === 'tiny') {
+    at(
+      0,
+      34,
+      1 - b * 0.08,
+      () => {
+        oval(0, -28, 39, 34, c, 4);
+        oval(-5, -34, 31, 22, '#bded67');
+        oval(-19, -49, 9, 5, white);
+        for (let j of [-1, 1]) oval(6 + j * 12, -26, 4, 7, ink);
+        line(ink, 3, 1, -17, 6, -14, 12, -17);
+      },
+      0,
+      1 + b * 0.1,
+    );
+    return;
+  }
+  if (bird)
+    for (let j of [-1, 1])
+      at(
+        j * 13,
+        -1,
+        j,
+        () => {
+          poly(
+            k === 'pho' ? red : '#784531',
+            4,
+            0,
+            2,
+            20,
+            -7,
+            46,
+            -40,
+            44,
+            -14,
+            35,
+            -6,
+            44,
+            -10,
+            34,
+            6,
+            22,
+            9,
+            31,
+            10,
+            16,
+            19,
+            3,
+            16,
+          );
+          poly('#fff7', 0, 5, 3, 32, -15, 23, -2, 34, -5, 17, 7);
+        },
+        Math.sin(T * 10) * 0.4 * j,
+        1,
+      );
+  if (k === 'fire')
+    for (let j = -1; j <= 1; j++)
+      at(
+        j * 17 - 9,
+        -22,
+        ev ? 1.35 : 0.93,
+        () => {
+          box(-7, -17, 14, 42, ev ? violet : cream, 3);
+          poly(ev ? gold : red, 3, -11, -17, 0, -34, 11, -17);
+          line(red, 4, -4, 1, 5, -6);
+        },
+        j * 0.23 - 0.2,
+      );
+  if (!bird) poly(accent, 3, -16, -6, -38, 29 + b * 4, -8, 24, 1, 8);
+  for (let j of [-1, 1]) {
+    line(ink, 10, j * 10, 13, j * 14, 32 + j * step);
+    box(j * 14 - 8, 27 + j * step, 20, 11, rock ? c : dark, 3, 4);
+  }
+  if (robe) poly(c, 4, -16, -5, 15, -5, 25, 33, 6, 27, -3, 34, -26, 30);
+  else if (k === 'tox') line(ink, 9, 0, -4, 0, 24);
+  else
+    box(
+      rock ? -31 : -19,
+      -9,
+      rock ? 62 : 38,
+      36,
+      duck ? cream : k === 'z' ? ['#b45b40', '#536687', '#80558b'][id % 3] : c,
+      4,
+      9,
+    );
+  line(accent, 7, -15, 3, 14, 9);
+  star(0, 8, 8, gold);
+  for (let j of [-1, 1]) {
+    at(
+      j * (rock ? 34 : 26) + (j === 1 ? swing * 15 : 0),
+      13 + j * step * 0.45 - (j === 1 ? swing * 14 : 0),
+      1,
+      () => {
+        line(ink, 10, -j * 16, -10, 0, 0);
+        if (
+          j === 1 &&
+          [
+            'sea',
+            'wave',
+            'death',
+            'mask',
+            'witch',
+            'clock',
+            'eng',
+            'ice',
+            'tox',
+          ].includes(k)
+        ) {
+          line(ink, 8, 0, 21, 0, -48);
+          line(gold, 4, 0, 21, 0, -48);
+          if (water) {
+            poly(
+              gold,
+              3,
+              -13,
+              -64,
+              -6,
+              -50,
+              0,
+              -71,
+              6,
+              -50,
+              13,
+              -64,
+              10,
+              -41,
+              0,
+              -35,
+              -10,
+              -41,
+            );
+            star(0, -45, 8, teal);
+          } else if (k === 'death')
+            poly(
+              '#bcc6db',
+              3,
+              -4,
+              -55,
+              15,
+              -55,
+              32,
+              -39,
+              32,
+              -17,
+              20,
+              -36,
+              -4,
+              -42,
+            );
+          else if (k === 'ice') line(teal, 6, -6, -45, 13, -24, -5, 13);
+          else if (k === 'eng') box(-16, -51, 32, 14, '#808794', 3);
+          else if (k === 'tox') {
+            box(-9, -29, 18, 33, dark, 4);
+            poly(
+              '#75e83b',
+              3,
+              -5,
+              -28,
+              -14,
+              -46,
+              -4,
+              -43,
+              1,
+              -69 + b * 6,
+              8,
+              -48,
+              15,
+              -52,
+              8,
+              -28,
+            );
+            star(0, -39, 12, cream);
+          } else {
+            oval(0, -48, 12, 12, violet, 3);
+            star(0, -48, 10, white);
+          }
+        }
+        if ((k === 'knight' || k === 'guard') && j === -1) {
+          poly(
+            k === 'guard' ? gold : '#b9edff',
+            4,
+            -20,
+            -16,
+            16,
+            -16,
+            14,
+            6,
+            0,
+            20,
+            -17,
+            5,
+          );
+          star(-2, -2, 12, accent);
+        }
+        if (k === 'cat')
+          for (let l = -1; l <= 1; l++)
+            poly(cream, 2, 0, l * 6 - 5, j * 23, l * 9 - 10, 0, l * 6 + 3);
+        box(
+          rock ? -14 : -8,
+          rock ? -15 : -8,
+          rock ? 28 : 16,
+          rock ? 31 : 16,
+          rock ? c : duck ? gold : dark,
+          3,
+          5,
+        );
+      },
+      j * 0.22 + swing * 0.95,
+    );
+  }
+  at(
+    0,
+    -15 + b * 1.6,
+    1,
+    () => {
+      if (k === 'cat' || k === 'eng')
+        for (let j of [-1, 1]) {
+          poly(c, 4, j * 24, 2, j * 30, -34, j * 3, -17);
+          poly('#ffb38c', 0, j * 21, -8, j * 25, -25, j * 12, -16);
+        }
+      if (water)
+        poly(
+          c,
+          4,
+          -21,
+          9,
+          -36,
+          -19,
+          -24,
+          -15,
+          -28,
+          -37,
+          -10,
+          -30,
+          3,
+          -45 + b * 4,
+          12,
+          -29,
+          26,
+          -34,
+          20,
+          -10,
+          29,
+          13,
+          0,
+          32,
+        );
+      if (robe)
+        poly(
+          c,
+          4,
+          -29,
+          15,
+          -26,
+          -12,
+          -10,
+          -29,
+          11,
+          -35,
+          26,
+          -11,
+          29,
+          15,
+          0,
+          24,
+        );
+      let face =
+        robe || k === 'tox' || k === 'knight' || water || k === 'guard'
+          ? ink
+          : duck
+            ? gold
+            : k === 'bird'
+              ? cream
+              : c;
+      box(-24, -19, 49, 39, face, 4, rock ? 6 : 16);
+      if (k === 'cat' || k === 'ram') oval(5, 11, 17, 10, cream);
+      if (k === 'ram')
+        for (let j of [-1, 1]) {
+          oval(j * 22, -9, 14, 15, gold, 4);
+          oval(j * 22, -7, 6, 8, '#95563a', 2);
+        }
+      if (k === 'mask') {
+        poly('#d89954', 3, -22, -16, 0, -9, 23, -16, 18, 13, 0, 26, -19, 10);
+        line(cream, 3, -6, -10, 0, 10, 6, -10);
+      }
+      if (k === 'witch')
+        poly(
+          dark,
+          4,
+          -36,
+          -13,
+          -15,
+          -20,
+          1,
+          -49,
+          14,
+          -37,
+          8,
+          -37,
+          20,
+          -19,
+          33,
+          -12,
+        );
+      if (['duck', 'guard', 'knight', 'bird', 'fire'].includes(k)) {
+        poly(
+          ev ? gold : accent,
+          3,
+          -26,
+          0,
+          -23,
+          -20,
+          -7,
+          -28,
+          13,
+          -25,
+          25,
+          -14,
+          26,
+          -7,
+          1,
+          -10,
+          -16,
+          -7,
+          -18,
+          1,
+        );
+        line(cream, 3, -15, -17, -3, -22);
+      }
+      if (water || k === 'clock') crown(0, -20, 0.87);
+      for (let j of [-1, 1]) {
+        let x = 4 + j * 11;
+        oval(
+          x,
+          1,
+          7,
+          8,
+          face === ink ? (water ? teal : k === 'death' ? red : gold) : white,
+          1.8,
+        );
+        if (face !== ink) oval(x + 2, 2, 3, 5, ink);
+        if (k !== 'baby' && k !== 'z')
+          line(face === ink ? c : ink, 4, x - j * 6, -3, x + j * 7, -8);
+      }
+      if (duck || bird) poly(gold, 3, -5, 8, 10, 5, 31, 11, 14, 20, -4, 16);
+      else if (k === 'cat') {
+        poly(ink, 0, 0, 0, 6, 10, 6, 5, 11);
+        line(ink, 2, -3, 12, 2, 14, 6, 11, 10, 14, 16, 11);
+      } else if (k === 'z' || k === 'copy') {
+        box(-7, 10, 20, 6, ink);
+        box(1, 10, 5, 4, cream);
+      } else if (rock) line(gold, 2, -17, -17, -10, -10, -18, 1, -13, 12);
+    },
+    step * 0.009,
+  );
+  if (water)
+    for (let i = 0; i < 5; i++)
+      oval(
+        Math.cos(T * 3 + i * 1.26) * 33,
+        26 + Math.sin(T * 3 + i * 1.26) * 7,
+        11,
+        4,
+        teal,
+        2,
+        white,
+      );
+}
+function portrait(canvas, k, lv = 1, skin = 0) {
+  let old = ctx;
+  ctx = canvas.getContext('2d');
+  let w = canvas.width;
+  at(w / 2, w / 2, w / 100, () => {
+    box(-51, -51, 102, 102, C[k].color);
+    for (let i = 0; i < 12; i++)
+      at(0, 0, 1, () => poly('#fff3', 0, 0, 0, 65, 0, 65, 15), i * 0.524);
+    if (lv >= 20)
+      for (let j = 0; j < 10; j++)
+        star(Math.sin(j * 8) * 39, Math.cos(j * 5) * 40, 6);
+    at(
+      0,
+      13,
+      lv >= 10 ? -1.29 : 1.08,
+      () => actor(k, 0, 2, lv >= 20, false, 0.14, skin),
+      -0.12,
+      lv >= 10 ? 1.29 : 1.08,
+    );
+  });
+  ctx = old;
+}
+function landscape(w, h) {
+  let g = ctx.createLinearGradient(0, 0, 0, h);
+  g.addColorStop(0, '#3286b1');
+  g.addColorStop(0.6, '#ffeab2');
+  g.addColorStop(0.61, '#5bc4c0');
+  g.addColorStop(1, '#195283');
+  box(0, 0, w, h, g);
+  at(w * 0.69, h * 0.57, Math.max(w / 1450, h / 900), () => {
+    oval(0, -170, 195, 195, '#ffebac');
+    for (let i = -7; i < 8; i++) {
+      let x = i * 144 + Math.sin(T * 0.12 + i) * 17,
+        y = -220 + Math.sin(i * 16) * 93;
+      for (let j = -2; j <= 2; j++)
+        oval(x + 36 * j, y, 55, 50 - 17 * Math.abs(j), '#fff7dd');
+      let p = 70 + Math.cos(i * 43) * 55;
+      poly('#6299a1', 0, x - 160, 25, x - 14, -p, x + 11, -p - 6, x + 145, 25);
+      poly('#8eb1ac', 0, x - 160, 25, x - 14, -p, x + 11, -p - 6, x - 50, 25);
+    }
+    for (let i = 1; i < 105; i++) {
+      let x = Math.sin(76 * i) * 1100 + Math.sin(T + i) * 8;
+      line('#fffdad88', 3, x, 32 + i * 3, x + 20 + (i % 42), 32 + i * 3);
+    }
+    for (let j of [-1, 1]) {
+      let x = j * 302;
+      poly('#294d61', 0, x - 139, 70, x - 85, -94, x + 80, -96, x + 124, 70);
+      for (let l = -2; l <= 2; l++) {
+        box(x + l * 36 - 20, -80 + Math.abs(l) * 10, 39, 131, '#537579', 3, 9);
+        oval(x + l * 36, -72 + Math.abs(l) * 9, 38, 15, '#82ad52');
+      }
+      at(x, -145, 1.8, () => fort('king', j === 1 ? red : blue));
+      line(ink, 5, x, -225, x, -300);
+      poly(
+        j === 1 ? red : blue,
+        3,
+        x,
+        -300,
+        x + 66,
+        -295 + Math.sin(T * 4) * 5,
+        x + 51,
+        -280,
+        x + 65,
+        -263,
+        x,
+        -266,
+      );
+    }
+    oval(0, 320, 520, 170, '#20404e');
+    oval(0, 280, 510, 116, '#40685b');
+    oval(0, 254, 482, 95, '#82ae53');
+    for (let i = 0; i < 32; i++) {
+      let x = Math.sin(i * 16) * 464;
+      poly(
+        '#bfd858',
+        0,
+        x,
+        244,
+        x - 13,
+        212 + (i % 22),
+        x,
+        233,
+        x + 12,
+        208 + (i % 23),
+        x + 7,
+        244,
+      );
+    }
+    for (let [k, x, y, s] of [
+      ['wave', 52, -70, 4.65],
+      ['duck', -190, 62, 3.6],
+      ['cat', 167, 103, 4.1],
+      ['lime', -28, 171, 2.65],
+    ])
+      at(
+        x,
+        y + Math.sin(T * 2 + x) * 4,
+        s,
+        () => actor(k, 0, x, false, false, 0.09),
+        x * 0.00077,
+        s,
+      );
+  });
+}
+
+function field(theme) {
+  let grass = ['#80b960', '#cd9556', '#80b6b0'][theme],
+    path = ['#d9bd87', '#efba77', '#d3dace'][theme];
+  box(0, 0, 18, 28, grass);
+  for (let i = 0; i < 18; i++)
+    for (let j = 0; j < 28; j++) if ((i + j) % 2) box(i, j, 1, 1, '#fff1');
+  for (let j of [0, 1])
+    at(
+      0,
+      j ? 28 : 0,
+      1,
+      () => {
+        for (let x of [4, 14]) {
+          line('#72594b55', 2.7, x, 13, x, 5, 9, 2);
+          line(path, 2.5, x, 13, x, 5, 9, 2);
+          for (let i = 0; i < 9; i++) {
+            box(x - 1.19, 4.8 + i, 2.38, 0.95, '#fff2', 0, 0.12);
+            box(x + (i % 2 ? 0.39 : -0.39), 4.8 + i, 0.05, 1, '#976d4333');
+          }
+        }
+        for (let i of [1, 17]) {
+          for (let y of [1, 4, 8, 11]) {
+            oval(i, y, 0.91, 0.65, '#27584666');
+            for (let l = -1; l <= 1; l++) {
+              let x = i + l * 0.45;
+              oval(x, y - 0.4, 0.55, 0.64, '#29695c', 0.06);
+              oval(x, y - 0.62, 0.49, 0.48, '#559952');
+              oval(x - 0.1, y - 0.83, 0.29, 0.19, '#94bd50');
+            }
+          }
+          line(ink, 0.1, i, 5.3, i, 7.4);
+          poly(
+            team[1 - j],
+            0.07,
+            i - 0.56,
+            5.32,
+            i + 0.56,
+            5.32,
+            i + 0.56,
+            6.56,
+            i,
+            7,
+            i - 0.56,
+            6.56,
+          );
+          star(i, 6, 0.35);
+        }
+      },
+      0,
+      j ? -1 : 1,
+    );
+  for (let i = 0; i < 86; i++) {
+    let x = 9 + Math.sin(i * 31) * 6,
+      y = (i * 7.731) % 28;
+    if (
+      Math.abs(y - 14) > 1.6 &&
+      Math.min(Math.abs(x - 4), Math.abs(x - 14)) > 1.4
+    )
+      line('#38563266', 0.065, x - 0.12, y - 0.14, x, y, x + 0.09, y - 0.18);
+  }
+  box(0, 12.7, 18, 2.6, '#487c69');
+  box(0, 12.88, 18, 2.26, '#2989ac');
+  box(0, 13.25, 18, 1.78, '#3cbcca');
+  for (let x of [4, 14]) {
+    box(x - 1.34, 12.5, 2.68, 3.2, '#27425788');
+    for (let j = 0; j < 7; j++) {
+      box(
+        x - 1.23,
+        12.46 + j * 0.43,
+        2.46,
+        0.45,
+        j % 2 ? '#bd7840' : '#db9551',
+        0.06,
+        0.06,
+      );
+      line(
+        '#f6c779',
+        0.05,
+        x - 1,
+        12.55 + j * 0.43,
+        x + 0.98,
+        12.55 + j * 0.43,
+      );
+    }
+    for (let l of [-1, 1])
+      for (let y of [12.5, 15.4]) {
+        oval(x + l * 1.26, y, 0.21, 0.23, '#77472d', 0.05);
+        oval(x + l * 1.26, y - 0.15, 0.21, 0.18, path, 0.05);
+      }
+  }
+}
+function render(a, prev, f, flip, aim, sel, events, theme, numbers, shake) {
+  let w = ctx.canvas.width,
+    sy = (y) => (flip ? 28 - y : y);
+  ctx.setTransform(w / 18, 0, 0, w / 18, 0, 0);
+  if (
+    shake &&
+    events.some(
+      (e) => ['ruin', 'Evolve', 'quake'].includes(e.k) && T - e.time < 0.24,
+    )
+  )
+    ctx.translate(0.08 * Math.sin(T * 100), 0);
+  ctx.drawImage(grounds[theme], 0, 0, 18, 28);
+  for (let i = 0; i < 24; i++) {
+    let x = (i * 5.71 + T * 0.86) % 18,
+      y = 13.21 + (i % 6) * 0.31;
+    if (Math.min(Math.abs(x - 4), Math.abs(x - 14)) > 1.8)
+      line('#d3ffff99', 0.062, x, y, x + 0.32, y);
+  }
+  for (let j = 0; j < 12; j++) {
+    let x = 7 + j * 0.35,
+      y = j % 2 ? 8 : 20;
+    line('#426735aa', 0.05, x, y, x + Math.sin(T * 3 + j) * 0.11, y - 0.23);
+  }
+  for (let z of a.z) {
+    let c =
+      {
+        flood: blue,
+        yolk: gold,
+        goo: '#70ff45',
+        twist: cream,
+        toxin: '#86ff29',
+      }[z.k] || violet;
+    at(z.x, sy(z.y), 1, () => {
+      if (z.k === 'rift') box(-1, -2, 2, 4, '#422765aa', 0.08, 0.4);
+      else oval(0, 0, z.r, z.r, c + '66', 0.07, c);
+      if (z.k === 'twist')
+        for (let i = 0; i < 5; i++) {
+          let a = T * 9 + i;
+          oval(
+            Math.sin(a) * 0.25,
+            0.75 - i * 0.48,
+            0.48 + i * 0.29,
+            0.23,
+            '#ebdbff66',
+            0.05,
+            cream,
+          );
+        }
+      if (z.k === 'toxin')
+        for (let i = 0; i < 10; i++) {
+          let x = Math.cos(i * 13) * 2,
+            y = Math.sin(i * 13) * 2;
+          poly(
+            '#89fd34',
+            0,
+            x - 0.28,
+            y,
+            x + 0.04,
+            y - 1 + Math.sin(T * 14 + i) * 0.4,
+            x + 0.3,
+            y,
+          );
+        }
+      for (let j = 0; j < 6; j++) {
+        let t = T * 2 + j * 1.047;
+        oval(Math.cos(t) * z.r * 0.7, Math.sin(t) * z.r * 0.8, 0.12, 0.07, c);
+      }
+    });
+  }
+  if (sel) {
+    if (!C[sel].flags.includes('s')) box(0, 0, 18, 15, '#c4373344');
+    if (aim) {
+      let { x, y } = aim;
+      if (sel === 'tide') {
+        let radius = P().cards.tide.path === 1 ? 2.8 : 2.55;
+        box(x - radius, y - 9, radius * 2, 9, '#49cfff77', 0.1);
+        poly(white, 0, x, y - 8.8, x - 1, y - 7, x + 1, y - 7);
+      } else
+        oval(
+          x,
+          y,
+          sel === 'orb' ? (P().cards.orb.path === 1 ? 3.3 : 3) : 0.95,
+          sel === 'orb' ? (P().cards.orb.path === 1 ? 3.3 : 3) : 0.95,
+          '#fff5',
+          0.11,
+          white,
+        );
+    }
+  }
+  let old = new Map(prev?.u.map((u) => [u.id, u]) || []);
+  for (let u of [...a.u].sort((a, b) => sy(a.y) - sy(b.y))) {
+    let p = old.get(u.id) || u;
+    if (dist(p, u) > 2) p = u;
+    let x = p.x + (u.x - p.x) * f,
+      y = sy(p.y + (u.y - p.y) * f),
+      k = u.k,
+      c = C[k],
+      air = c.flags.includes('f'),
+      big = u.tower,
+      size = big
+        ? u.r * 2.9
+        : k === 'rock'
+          ? 2.25
+          : ['tiny', 'baby'].includes(k)
+            ? 1.02
+            : k === 'z'
+              ? 1.27
+              : 1.72;
+    oval(x, y, size * 0.42, size * 0.16, '#23354855');
+    y -=
+      big && y < 3 ? -0.72 : air ? 1.06 + 0.14 * Math.sin(T * 6) : size * 0.21;
+    let swing = Math.max(0, 1 - (a.t - (u.at ?? -10)) / 0.32),
+      s = size * 0.01 * Math.min(1, u.age / 5 + 0.3),
+      facing = Math.cos(u.angle || 0) < 0 ? -1 : 1;
+    at(
+      x,
+      y,
+      s * facing,
+      () => {
+        if (u.inv > a.t) ctx.globalAlpha = 0.34;
+        if (u.hurt > a.t) ctx.globalAlpha = 0.69;
+        if (u.sh) oval(0, 0, 52, 52, '#ffe69055', 3, gold);
+        if (swing && !big)
+          poly('#fff9', 0, 12, 8, 40, -49, 57, -21, 54, 4, 43, 16);
+        actor(k, u.s, u.id, u.ev, u.walk, swing, u.skin);
+      },
+      u.hurt > a.t
+        ? -0.18 * facing
+        : (swing * 0.32 - (u.cd < 0.22 && u.cd > 0 && !u.walk ? 0.14 : 0)) *
+            facing,
+      s * (1 - swing * 0.09),
+    );
+    let width = big ? 2.45 : 1.26,
+      h = y - size * 0.59;
+    h = clamp(h, 0.72, 27.4);
+    box(x - width / 2, h, width, 0.22, ink, 0, 0.07);
+    box(
+      x - width / 2 + 0.035,
+      h + 0.035,
+      (width - 0.07) * clamp((p.h + (u.h - p.h) * f) / u.max, 0, 1),
+      0.15,
+      team[u.s],
+    );
+    if (big) label(Math.ceil(u.h), x, h - 0.07, 0.56, cream, 0.12);
+    let status =
+      u.st > a.t
+        ? 'STOP'
+        : u.boom
+          ? 'SONIC'
+          : u.burn
+            ? 'BURN'
+            : u.bleed > a.t
+              ? 'CUT'
+              : u.rate < 1 || u.speed < 1 || u.slow
+                ? '↓'
+                : u.speed > 1
+                  ? '↑'
+                  : k === 'mask'
+                    ? u.m.toFixed(1) + '×'
+                    : u.ev
+                      ? '✦'
+                      : '';
+    if (status) label(status, x, h - (big ? 0.56 : 0.08), 0.4, gold, 0.1);
+  }
+  for (let b of a.b) {
+    let col = C[b.k].color;
+    if (b.len)
+      at(
+        b.x,
+        sy(b.y),
+        1,
+        () => {
+          oval(0, 0, 0.65, b.r, '#158acddd');
+          for (let j = -4; j <= 4; j++) {
+            let x = Math.sin(j + T * 15) * 0.13;
+            oval(x, (j * b.r) / 4, 0.48, b.r * 0.24, teal);
+            oval(x + 0.31, (j * b.r) / 4, 0.21, b.r * 0.18, white);
+          }
+        },
+        Math.atan2(flip ? -b.dy : b.dy, b.dx),
+      );
+    else {
+      line(col, 0.14, b.x, sy(b.y), b.x - 0.42 * b.dx, sy(b.y - 0.42 * b.dy));
+      oval(b.x, sy(b.y), 0.19, 0.19, cream, 0.08, col);
+    }
+  }
+  for (let e of events) {
+    let q = Math.max(0, (T - e.time) / e.life),
+      x = e.x,
+      y = sy(e.y);
+    if (q >= 1) continue;
+    ctx.save();
+    ctx.globalAlpha = 1 - q;
+    if (e.k === 'beam') {
+      let [tx, ty, type] = e.n;
+      line(
+        type === 'shock' ? teal : violet,
+        0.27 * (1 - q),
+        x,
+        y - 0.62,
+        tx,
+        sy(ty) - 0.4,
+      );
+      line(white, 0.09 * (1 - q), x, y - 0.62, tx, sy(ty) - 0.4);
+    } else if (e.k === 'claws') {
+      for (let j = -1; j <= 1; j++) {
+        let dx = x + j * 0.3;
+        line(red, 0.13, dx - 0.4, y + 0.22, dx + 0.44, y - 1.22);
+        line(cream, 0.045, dx - 0.46, y + 0.22, dx + 0.38, y - 1.22);
+      }
+    } else if (e.k === 'quake') {
+      for (let i = 0; i < 8; i++)
+        at(
+          x,
+          y,
+          Math.min(1, q * 4),
+          () => line('#725039', 0.1, 0, 0, 0.65, 0.19, 1.05, -0.1, 1.88, 0.16),
+          i * 0.785,
+        );
+    } else if (e.k === 'crack') {
+      for (let j of [-1, 1])
+        at(
+          x + j * q * 1.5,
+          y - 3 * Math.sin(q * 3),
+          0.7,
+          () =>
+            poly(
+              cream,
+              0.06,
+              -0.4,
+              0,
+              0,
+              -0.24,
+              0.35,
+              0,
+              0.26,
+              0.4,
+              -0.22,
+              0.42,
+            ),
+          j * q * 6,
+        );
+    } else if (e.k === 'cast') {
+      star(x + 0.3, y - 0.56, 0.58 * (1 - q), C[e.n].color);
+    } else if (e.k === 'hit') {
+      if (numbers) label('-' + e.n, x, y - 0.85 - q, 0.55, cream, 0.12);
+      star(x, y - 0.4, 0.44 * (1 - q), white);
+    } else if (['ruin', 'fall'].includes(e.k)) {
+      at(
+        x,
+        y,
+        Math.max(0.001, (e.k === 'ruin' ? 0.027 : 0.017) * (1 - q)),
+        () => actor(e.n, e.s),
+        q * 2,
+      );
+      for (let j = 0; j < 7; j++)
+        box(
+          x + Math.cos(j * 9) * q * 2,
+          y + q * 2 - Math.sin(q * 3) * 1.6,
+          0.25,
+          0.25,
+          e.k === 'ruin' ? '#75615b' : C[e.n].color,
+        );
+    } else {
+      let r = q * (e.k === 'burst' ? e.n : e.n === 'shock' ? 24 : 1.45);
+      oval(x, y, r, r, '#ffffff22', 0.09, e.k === 'Evolve' ? gold : white);
+      if (
+        ![
+          'drop',
+          'burst',
+          'goo',
+          'flood',
+          'rift',
+          'yolk',
+          'orb',
+          'void',
+          'twist',
+          'toxin',
+        ].includes(e.k)
+      )
+        label(e.k, x, y - 1.35 - q, 0.63, gold, 0.15);
+    }
+    ctx.restore();
+  }
+  let evo = events.findLast((e) => e.k === 'Evolve' && T - e.time < 1.34);
+  if (evo) {
+    let q = clamp((T - evo.time) / 1.34, 0, 1),
+      slide = Math.max(0, 1 - q * 7, q * 8 - 7);
+    at(9 - slide * 14, 3.45, 1, () => {
+      poly(ink, 0.04, -4, -0.72, 4.4, -0.72, 3.7, 0.72, -4.7, 0.72);
+      line(gold, 0.07, -4.4, 0.68, 3.7, 0.68);
+      at(-3, 0, 0.019, () => actor(evo.n, evo.s, 0, true));
+      label(C[evo.n].name + ' evolved', 0.72, 0.2, 0.57, gold);
+    });
+  }
+}
+
+const $ = (id) => document.getElementById(id),
+  app = $('app'),
+  fieldCanvas = $('field'),
+  sky = $('sky'),
+  overlay = $('overlay'),
+  grounds = [];
+for (let j = 0; j < 3; j++) {
+  let c = document.createElement('canvas');
+  c.width = 720;
+  c.height = 1120;
+  ctx = c.getContext('2d');
+  ctx.scale(40, 40);
+  field(j);
+  grounds.push(c);
+}
+function read(k, d) {
+  try {
+    return JSON.parse(localStorage.getItem('scratch.v1.' + k)) ?? d;
+  } catch {
+    return d;
+  }
+}
+function write(k, v) {
+  try {
+    localStorage.setItem('scratch.v1.' + k, JSON.stringify(v));
+  } catch {
+    toast('Saving unavailable in this browser.');
+  }
+}
+let prefs = read('prefs', {
+    music: 16,
+    fx: 52,
+    wind: 14,
+    numbers: true,
+    shake: true,
+    name: 'Scout' + Math.floor(Math.random() * 900),
+    url: '',
+  }),
+  local = read('solo', fresh()),
+  remote = null,
+  screenName = '',
+  chosen = 'cat',
+  slot = -1,
+  room = null,
+  sock = null,
+  live = false,
+  retry,
+  pulse,
+  latency = 0,
+  invite = new URLSearchParams(location.search).get('room') || '',
+  pending = null,
+  notice;
+let P = () => remote || local;
+function toast(s) {
+  $('toast').textContent = s;
+  clearTimeout(notice);
+  notice = setTimeout(() => ($('toast').textContent = ''), 2700);
+}
+let ac,
+  beat = 0,
+  nextBeat = 0;
+document.addEventListener('pointerdown', () => {
+  if (!window.AudioContext) return;
+  ac ??= new AudioContext();
+  if (ac.state === 'suspended') ac.resume();
+});
+function tone(
+  freq,
+  d = 0.14,
+  vol = 0.06,
+  type = 'sine',
+  end = freq,
+  bus = 'fx',
+  delay = 0,
+) {
+  if (!ac || !prefs[bus]) return;
+  let o = ac.createOscillator(),
+    g = ac.createGain(),
+    t = ac.currentTime + delay;
+  o.type = type;
+  o.frequency.value = freq;
+  o.frequency.exponentialRampToValueAtTime(end, t + d);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.linearRampToValueAtTime((vol * prefs[bus]) / 100, t + 0.014);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+  o.connect(g).connect(ac.destination);
+  o.start(t);
+  o.stop(t + d + 0.01);
+}
+function sound(k) {
+  if (k === 'hit') return tone(132, 0.085, 0.043, 'triangle', 49);
+  let n = [...k].reduce((n, c) => n * 31 + c.charCodeAt(0), 1) >>> 0;
+  if (['victory', 'pack', 'up', 'Evolve', 'defeat'].includes(k))
+    return (
+      k === 'defeat' ? [392, 330, 262, 196] : [330, 415, 494, 659, 988]
+    ).forEach((v, i) =>
+      tone(v + (n % 29), 0.37, 0.13, 'triangle', v, 'fx', i * 0.09),
+    );
+  if (k === 'ruin' || k === 'burst') tone(123, 0.48, 0.1, 'sawtooth', 28);
+  else
+    tone(
+      190 + (n % 460),
+      0.24,
+      0.084,
+      'triangle',
+      k === 'energy' ? 1100 : 80 + (n % 830),
+    );
+}
+function music() {
+  if (!ac || T < nextBeat) return;
+  nextBeat = T + (state?.t >= 120 ? 0.26 : 0.36);
+  let f = [
+    196, 247, 294, 392, 330, 294, 247, 220, 165, 196, 247, 330, 294, 220, 196,
+    147,
+  ][beat++ % 16];
+  tone(f, 0.5, 0.085, 'triangle', f, 'music');
+  if (beat % 4 === 1) {
+    tone(f / 2, 1.2, 0.09, 'sine', f / 2, 'music');
+    tone(85, 1.4, 0.08, 'sine', 119, 'wind');
+  }
+}
+function header() {
+  let p = P();
+  return `<header><div class=row><button onclick="profile()">Lv ${level(p)} · ${remote ? 'Online' : 'Practice'}</button><span class=gold>◆ ${p.gold} gold</span><span style="color:#73e5df">♦ ${p.gems}</span></div><div class=row><button onclick="settings()">Settings</button><button title="Fullscreen" onclick="full()">⛶</button></div></header>`;
+}
+function full() {
+  try {
+    (document.fullscreenElement
+      ? document.exitFullscreen()
+      : document.documentElement.requestFullscreen()
+    ).catch(() => toast('Fullscreen unavailable'));
+  } catch {
+    toast('Fullscreen unavailable');
+  }
+}
+function page(id, html) {
+  screenName = id;
+  app.innerHTML = (id === 'room' ? '' : header()) + html;
+  app.scrollTop = 0;
+  portraits();
+}
+function panel(id, title, html, back = 'home()', wide = false) {
+  page(
+    id,
+    `<section class="panel stack ${wide ? '' : 'thin'}"><div class=row><h2>${title}</h2><button onclick="${back}">Back</button></div>${html}</section>`,
+  );
+}
+function portraits() {
+  document.querySelectorAll('canvas[data-k]').forEach((c) => {
+    let k = c.dataset.k;
+    portrait(c, k, P().cards[k]?.lv, P().skin);
+  });
+}
+function home() {
+  if (!room && !live && sock) disconnect();
+  if (room) return lobby();
+  page(
+    'home',
+    `<div class="home stack"><h1 class=brand>SCRATCH<br><strong>ARENA</strong></h1>
+ <button class=primary onclick="friends()">Play with Friends</button>
+ <div class=row><button class=sea onclick="onlineMenu()">Find match</button><button onclick="practice()">Practice</button></div>
+ <div class=row><button onclick="deck()">My deck</button><button onclick="profile()">Rewards</button></div>
+ <center class=eyebrow>${['Gull Harbor', 'Amber Reach', 'Winter Quay'][theme()]} &nbsp; • &nbsp; ${remote ? remote.cups + ' trophies' : local.wins + ' practice wins'}</center></div>`,
+  );
+}
+function theme() {
+  return P().wins >= 10 ? 2 : P().wins >= 3 ? 1 : 0;
+}
+function settings() {
+  panel(
+    'settings',
+    'Settings',
+    `<label>Player name<input id=name maxlength=16></label>
+ <label>Online server <small> · blank for same host</small><input id=url placeholder="wss://your-server.example"></label>
+ ${['music', 'fx', 'wind'].map((k, i) => `<label>${['Music', 'Sound effects', 'Ambience'][i]}<input type=range value=${prefs[k]} oninput="prefs.${k}=+this.value;write('prefs',prefs)"></label>`).join('')}
+ ${['numbers', 'shake'].map((k, i) => `<label><input style="width:auto" type=checkbox ${prefs[k] ? 'checked' : ''} onchange="prefs.${k}=this.checked;write('prefs',prefs)"> ${['Damage numbers', 'Screen shake'][i]}</label>`).join('')}
+ <button class=primary onclick="saveSettings()">Save settings</button><button onclick="guide()">Battle guide</button>`,
+  );
+  $('name').value = prefs.name;
+  $('url').value = prefs.url;
+}
+function saveSettings() {
+  let url = $('url').value.trim();
+  if (url && !/^wss?:\/\//.test(url))
+    return toast('Use a ws:// or wss:// address.');
+  prefs.url = url;
+  prefs.name =
+    $('name')
+      .value.replace(/[^a-zA-Z0-9 _-]/g, '')
+      .trim() || 'Scout';
+  write('prefs', prefs);
+  disconnect();
+  home();
+}
+function guide() {
+  panel(
+    'guide',
+    'Battle guide',
+    `<p>Play from the bottom. Tap a card, then the field. Spells can start anywhere. Tide moves up. Use 1–4 to select, and Esc to cancel.</p><p>Destroy the citadel or lead on towers at 3 minutes. A tie starts sudden death for up to 2 minutes, then total tower HP decides. Energy doubles at 1 minute remaining and triples in the final 30 seconds of overtime.</p><p>Blue and red bars show teams. STOP means stunned, CUT is bleeding, BURN is toxin. Arrows show speed changes, a gold bubble absorbs damage and a star marks evolution.</p><p>Practice and online rewards are separate. Open Play with Friends to connect before editing your online deck.</p>`,
+    'settings()',
+  );
+}
+function profile() {
+  let p = P(),
+    day = Math.floor(Date.now() / 86400000);
+  panel(
+    'profile',
+    'Rewards',
+    `<div class="stack block"><h3>${remote ? 'Online • ' + p.cups + ' trophies' : 'Practice'} · Level ${level(p)}</h3><progress max=180 value=${level(p) === 50 ? 180 : p.xp % 180}></progress><p>${p.xp} XP · ${p.wins} wins in ${p.games} battles</p></div>
+ <h3>Challenges</h3>
+ <p>Today · Finish 2 matches for 60 gold <b>${Math.min(2, p.day === day ? p.daily : 0)}/2</b><br>This week · Win 5 for 8 gems <b>${Math.min(5, p.week === Math.floor((day + 3) / 7) ? p.weekly : 0)}/5</b><br>Monthly season · 3 gems per 10 points <b>${p.month === new Date().toISOString().slice(0, 7) ? p.season : 0} pts</b><br>Earn 3 points for a win and 1 for a loss. Rewards apply automatically.</p>
+ <h3>Achievements</h3><p>${[1, 10, 50].map((n) => (p.wins >= n ? '✓ ' : '') + n + ' wins').join(' · ')} · 3 gems each<br>3 wins unlock Amber Reach and ShockWave. 10 unlock Winter Quay.</p>
+ <h3>Squad colors</h3><div class="row spread">${['Team', 'Gold', 'Orchid'].map((n, i) => `<button style="border-color:${[blue, gold, violet][i]}" onclick="change({a:'skin',i:${i}})">${n}<br>${p.skin === i ? 'Equipped' : p.skins.includes(i) ? 'Equip' : '8 ♦'}</button>`).join('')}</div>`,
+  );
+}
+function cardHTML(k, fn, extra = '', hand = false) {
+  let c = C[k];
+  return `<button class="card ${c.rarity} ${extra}" onclick="${fn}" title="${c.name} · ${c.info}"><canvas width=200 height=200 data-k=${k}></canvas><i>${c.cost}</i>${hand ? '' : `<em>${P().cards[k].lv}</em>`}<span>${c.name}</span></button>`;
+}
+function deck() {
+  let p = P(),
+    c = C[chosen],
+    l = p.cards[chosen],
+    [g, x, d] = cost(l),
+    scroll = screenName === 'deck' ? app.scrollTop : 0;
+  panel(
+    'deck',
+    'My deck',
+    `<div class=row><small>${remote ? 'Online' : 'Practice'} · ${(p.deck.reduce((a, k) => a + C[k].cost, 0) / 8).toFixed(1)} avg. energy</small><small>${slot < 0 ? 'Select a slot to replace' : 'Pick a reserve below'}</small></div>
+ <div class=grid>${p.deck.map((k, i) => cardHTML(k, `slot=${i};chosen='${k}';deck()`, slot === i ? 'chosen' : '')).join('')}</div>
+ <div class="detail block"><canvas width=220 height=220 data-k=${chosen}></canvas><div class=stack><h3>${c.name} · Lv ${l.lv} <small>${c.rarity} · ${c.flags.includes('s') ? 'Spell' : c.flags.includes('h') ? 'Building' : c.flags.includes('f') ? 'Flying' : 'Ground'}</small></h3><p>${c.info}<br><b>${Math.round(c.hp * (1 + 0.009 * (l.lv - 1)))} HP · ${c.dmg} base damage · ${c.cd}s interval</b><br>${l.xp}/${x} XP · ${l.dup}/${d} copies · ${l.lv >= 5 ? (l.master ? 'Mastered' : l.uses + '/50 mastery') : 'Mastery at Lv 5'}</p></div></div>
+ <div class=row>${slot >= 0 && !p.deck.includes(chosen) ? `<button class=sea onclick="swap()">Replace ${C[p.deck[slot]].name}</button>` : ''}<button class=primary ${l.lv === 50 || p.gold < g || l.dup < d || l.xp < x ? 'disabled' : ''} onclick="change({a:'up',k:chosen})">Upgrade · ${g} gold</button><button ${p.gold < 20 ? 'disabled' : ''} onclick="change({a:'pack',k:chosen})">4 copies · 20 gold</button></div>
+ <small>Packs include this card and 3 random copies. Lv 10 unlocks a new portrait, Lv 15 a path and Lv 20 a star frame.</small>
+ ${l.lv >= 15 ? `<div class=row>${[c.flags.includes('s') ? 'Width +10%' : 'Vitality +6%', chosen === 'gen' ? 'Faster production' : 'Power +6%'].map((n, i) => `<button class="${l.path === i + 1 ? 'sea' : ''}" onclick="change({a:'path',k:chosen,i:${i + 1}})">${n}</button>`).join('')}</div>` : ''}
+ <h3>Reserves</h3><div class=grid>${keys
+   .filter((k) => !p.deck.includes(k))
+   .map((k) =>
+     cardHTML(k, `chosen='${k}';deck()`, chosen === k ? 'chosen' : ''),
+   )
+   .join('')}</div>
+ <h3>Central tower</h3><p>${C.shock.info} Evolution stuns opposing troops for 2.5s. Both teammates must equip it in pairs.</p><button ${p.wins < 3 ? 'disabled' : ''} onclick="change({a:'tower'})">${p.wins < 3 ? 'ShockWave · Win 3 matches' : p.tower ? 'ShockWave equipped · Switch to Citadel' : 'Equip ShockWave'}</button>`,
+    'home()',
+    true,
+  );
+  app.scrollTop = scroll;
+}
+function swap() {
+  let d = [...P().deck];
+  d[slot] = chosen;
+  slot = -1;
+  change({ a: 'deck', d });
+}
+function change(m) {
+  if (remote) send(m);
+  else {
+    const before = m.a === 'pack' ? JSON.parse(JSON.stringify(local)) : null;
+    edit(local, m);
+    write('solo', local);
+    refresh();
+    if (before) showCopies(before);
+  }
+  sound(m.a);
+}
+function showCopies(before) {
+  const copies = keys.flatMap((k) =>
+    Array(Math.max(0, P().cards[k].dup - before.cards[k].dup)).fill(k),
+  );
+  if (copies.length !== 4) return;
+  overlay.hidden = false;
+  overlay.className = 'won';
+  overlay.innerHTML = `<div class="panel thin stack"><center class=eyebrow>Added to collection</center><h2>Four new copies</h2><div class=reveal>${copies.map((k, i) => `<div style="animation-delay:${i * 0.11}s"><canvas width=200 height=200 data-k="${k}"></canvas>${C[k].name}</div>`).join('')}</div><button class=primary onclick="overlay.hidden=true;overlay.innerHTML=''">Collect</button></div>`;
+  portraits();
+}
+function refresh() {
+  if (screenName === 'deck') deck();
+  if (screenName === 'profile') profile();
+}
+
+// For a separate static frontend, set this before building.
+const DEFAULT_SERVER = '';
+function friends() {
+  panel(
+    'friends',
+    'Play with Friends',
+    `<div class=row><b id=status>${live ? 'Connected' : 'Online server required'}</b><button onclick="settings()">Settings</button></div>
+ <div class="stack block"><h3>Private room</h3><div class="row spread"><button class=primary onclick="connect({a:'new',n:2})">Create 1v1</button><button class=primary onclick="connect({a:'new',n:4})">Create 2v2</button></div></div>
+ <div class="stack block"><input placeholder="Room code" maxlength=6 id=joinCode><div class="row spread"><button class=sea onclick="joinRoom('join')">Join</button><button onclick="joinRoom('watch')">Spectate</button></div></div>
+ <button onclick="connect({a:'load'})">${remote ? 'Edit online deck' : 'Connect & edit online deck'}</button>
+ <p>Online stats and decks are saved by the server for this browser. Practice has its own save.</p>`,
+  );
+  $('joinCode').value = invite.slice(0, 6);
+}
+function onlineMenu() {
+  panel(
+    'online',
+    'Public matchmaking',
+    `<p id=status>Real players only. Everyone must ready up. Win for +25 trophies, lose for −12.</p><button class=primary onclick="connect({a:'queue',n:2})">Find 1v1</button><button class=sea onclick="connect({a:'queue',n:4})">Find 2v2</button><button onclick="connect({a:'load'})">Online deck</button>`,
+  );
+}
+function joinRoom(a) {
+  let code = $('joinCode').value.trim().toUpperCase();
+  if (!/^[A-F0-9]{6}$/.test(code))
+    return toast('Enter the six-character room code.');
+  connect({ a, code });
+}
+function send(m) {
+  if (sock?.readyState === 1) sock.send(JSON.stringify(m));
+  else toast('Server disconnected');
+}
+function disconnect() {
+  clearTimeout(retry);
+  clearInterval(pulse);
+  if (sock) {
+    sock.onclose = null;
+    sock.close();
+  }
+  sock = null;
+  live = false;
+  room = null;
+  remote = null;
+  pending = null;
+}
+function connect(m) {
+  if (live) {
+    if (m.a === 'load') deck();
+    else send(m);
+    return;
+  }
+  pending = m;
+  if (sock?.readyState === 0) return;
+  let url =
+    prefs.url ||
+    DEFAULT_SERVER ||
+    (location.host
+      ? (location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host
+      : '');
+  if (!url)
+    return toast(
+      'Set your server address in Settings or open the game on the Node host.',
+    );
+  if ($('status')) $('status').textContent = 'Connecting…';
+  try {
+    sock = new WebSocket(url);
+  } catch {
+    return toast('Check the server address.');
+  }
+  let token = read('key' + url, null);
+  if (!token) {
+    token = Array.from(crypto.getRandomValues(new Uint8Array(32)), (x) =>
+      x.toString(16).padStart(2, '0'),
+    ).join('');
+    write('key' + url, token);
+  }
+  let ws = sock;
+  ws.onopen = () => {
+    if (ws === sock) send({ token, name: prefs.name });
+  };
+  ws.onmessage = (e) => {
+    if (ws !== sock) return;
+    let m;
+    try {
+      m = JSON.parse(e.data);
+    } catch {
+      return;
+    }
+    if (m.profile) {
+      const lastProfile = remote;
+      remote = m.profile;
+      refresh();
+      if (lastProfile && screenName === 'deck') showCopies(lastProfile);
+    }
+    if (m.hello) {
+      live = true;
+      clearInterval(pulse);
+      pulse = setInterval(() => send({ a: 'ping', time: Date.now() }), 2500);
+      if (room && !m.resumed) {
+        room = null;
+        stop();
+        home();
+        toast('Room expired.');
+      } else if (pending?.a === 'load') deck();
+      else if (pending) send(pending);
+      pending = null;
+    }
+    if (m.signal && state && !state.end) {
+      events.push({
+        k: m.from === seat ? 'Here!' : 'Ally!',
+        time: performance.now() / 1000,
+        life: 1.75,
+        x: m.signal,
+        y: 14,
+      });
+      sound('ping');
+    }
+    if (m.pong) latency = Date.now() - m.pong;
+    if (m.error) {
+      toast(m.error);
+      if ($('status')) $('status').textContent = m.error;
+    }
+    if (m.left) {
+      room = null;
+      stop();
+      home();
+    }
+    if (m.room) {
+      if (m.active) overlay.hidden = true;
+      room = m;
+      if (!m.active && !state) lobby();
+      else if (m.active && state?.end) stop();
+    }
+    if (m.state) {
+      if (!state) begin(m.me);
+      receive(m);
+    }
+  };
+  ws.onclose = (e) => {
+    live = false;
+    clearInterval(pulse);
+    if (room && e.code !== 4001) {
+      toast('Reconnecting…');
+      retry = setTimeout(() => connect(null), 1300);
+    } else {
+      disconnect();
+      if (state && !game) stop();
+      if ($('status'))
+        $('status').textContent = 'Server unavailable. Check Settings.';
+      else home();
+      toast(
+        e.code === 4001 ? 'Account opened elsewhere' : 'Server disconnected',
+      );
+    }
+  };
+}
+function lobby() {
+  if (!room) return home();
+  let r = room;
+  panel(
+    'room',
+    r.rank ? 'Public match' : 'Private room',
+    `<div class=row><b id=code>${r.room}</b><button onclick="share()">${r.rank ? 'Spectator link' : 'Copy invite'}</button></div>
+ <small>${r.size / 2}v${r.size / 2} · ${r.spectators} watching · ${live ? 'Connected' : 'Reconnecting'}</small>
+ ${Array.from({ length: r.size }, (_, i) => {
+   let u = r.list[i];
+   return `<div class="row block"><span style="color:${i % 2 ? '#ff8976' : '#70c8ff'}">${i % 2 ? 'Red' : 'Blue'} · ${u ? u.name : 'Waiting…'} ${i === r.me ? '(you)' : ''}</span>${r.me === 0 && !r.rank && r.size === 4 && r.list.length === 4 && [1, 3].includes(i) ? `<button onclick="send({a:'partner',index:${i}})">Team up</button>` : ''}<small>${u ? (!u.on ? 'Offline' : u.ready ? 'Ready' : 'Choosing') : ''}</small></div>`;
+ }).join('')}
+ ${r.me < 0 ? '<p>Spectating · The field opens when everyone is ready.</p>' : `<button class=primary onclick="send({a:'ready'})">${r.list[r.me]?.ready ? 'Cancel ready' : 'Ready up'}</button>`}`,
+    'leaveRoom()',
+  );
+}
+function leaveRoom() {
+  if (live) send({ a: 'leave' });
+  disconnect();
+  stop();
+  home();
+}
+async function share() {
+  let link = location.href.split(/[?#]/)[0] + '?room=' + room.room;
+  try {
+    await navigator.clipboard.writeText(link);
+    toast('Invite copied');
+  } catch {
+    prompt('Share this link', link);
+  }
+}
+
+let game,
+  state,
+  prev,
+  received = 0,
+  seat = 0,
+  hand = [],
+  energy = 0,
+  sel = null,
+  aim = null,
+  events = [],
+  acc = 0,
+  last = 0,
+  resultPending = false,
+  showAt = 0,
+  botTime = 0;
+function practice() {
+  disconnect();
+  stop();
+  let bot = fresh();
+  bot.deck = pick([
+    starter,
+    'duck z mask cat tide sea guard lime'.split(' '),
+    'wave ice ram fire orb pho eng cat'.split(' '),
+  ]);
+  game = new Match([local, bot]);
+  begin(0);
+  sync();
+}
+function begin(i) {
+  seat = i;
+  const pair = !!room && room.size === 4 && i >= 0;
+  $('partner').hidden = !pair;
+  $('match').classList.toggle('pairs', pair);
+  app.hidden = true;
+  $('match').hidden = false;
+  screenName = 'fight';
+  hand = [];
+  energy = 0;
+  sel = null;
+  aim = null;
+  events = [];
+  acc = 0;
+  botTime = 1.6;
+  for (let k of ['energyRow', 'bar', 'hand']) $(k).hidden = i < 0;
+  $('hint').textContent =
+    i < 0
+      ? 'Spectating • Blue defends the bottom.'
+      : 'Pick a card, then tap the field. Defend your bottom towers.';
+}
+function stop() {
+  game = state = prev = null;
+  events = [];
+  resultPending = false;
+  overlay.hidden = true;
+  $('match').hidden = true;
+  app.hidden = false;
+}
+function sync() {
+  let p = game.p[0],
+    snapshot = game.state();
+  snapshot.u = snapshot.u.map((u) => ({ ...u }));
+  receive({ state: snapshot, hand: p.d.slice(0, 5), energy: p.e, me: 0 });
+}
+function ai() {
+  let p = game.p[1],
+    choices = p.d.slice(0, 4).filter((k) => C[k].cost <= p.e);
+  if (!choices.length) return;
+  let threat = game.u
+    .filter((u) => !u.s && !u.tower)
+    .sort((a, b) => a.y - b.y)[0];
+  let flyers = threat && C[threat.k].flags.includes('f');
+  let crowded = threat && game.near({ ...threat, s: 1 }, 2.6).length >= 3;
+  let response = choices.filter((k) =>
+    flyers
+      ? C[k].flags.includes('a') || k === 'tide'
+      : crowded
+        ? ['wave', 'tide', 'orb', 'tox'].includes(k)
+        : false,
+  );
+  if (
+    !threat &&
+    p.e < 4 &&
+    game.t < 120 &&
+    game.u.some((u) => u.s === 1 && !u.tower)
+  )
+    return;
+  let k = pick(response.length ? response : choices),
+    x = threat && threat.y < 17 ? threat.x : pick([4, 14]),
+    y =
+      threat && threat.y < 11 ? clamp(threat.y - 2, 2, 12) : pick([8, 11, 12]);
+  if (threat && y < 11 && C[k].flags.includes('r'))
+    y = Math.max(2, threat.y - C[k].range * 0.86);
+  let damaged = game.u.find(
+    (u) => u.s === 0 && u.k === 'fort' && u.h < u.max * 0.5,
+  );
+  if (!threat && damaged) x = damaged.x;
+  if (C[k].flags.includes('s')) {
+    if (!threat && choices.some((k) => !C[k].flags.includes('s')))
+      k = choices.find((k) => !C[k].flags.includes('s'));
+    else {
+      x = threat?.x || x;
+      y = threat?.y || 21;
+      if (k === 'tide') y = Math.max(0, y - 1);
+    }
+  }
+  game.play(1, k, x, y);
+}
+function receive(m) {
+  let a = m.state;
+  prev = state;
+  state = a;
+  received = performance.now();
+  for (let e of a.fx) {
+    events.push({
+      ...e,
+      time: performance.now() / 1000,
+      life:
+        a.end && e.k === 'ruin'
+          ? 1.65
+          : e.k === 'Evolve'
+            ? 1.35
+            : e.k === 'ruin'
+              ? 1
+              : 0.56,
+    });
+    if (!['goo', 'fall'].includes(e.k))
+      sound(
+        e.k === 'drop' || e.k === 'cast'
+          ? e.k + e.n
+          : e.k === 'burst'
+            ? 'burst'
+            : e.k,
+      );
+  }
+  if (m.allyEnergy !== undefined)
+    $('ally').textContent = 'Ally · ' + m.allyEnergy + '/10';
+  if (m.hand) {
+    if (Math.floor(m.energy) > Math.floor(energy) && energy) sound('energy');
+    energy = m.energy;
+    if (hand.join() !== m.hand.join()) {
+      hand = m.hand;
+      sel = null;
+      $('hand').innerHTML = hand
+        .slice(0, 4)
+        .map((k, i) => cardHTML(k, `selectCard(${i})`, '', true))
+        .join('');
+      portraits();
+    }
+    $('energy').textContent = 'Energy ' + Math.floor(energy) + ' / 10';
+    $('next').textContent = 'Next · ' + C[hand[4]].name;
+    $('bar').firstElementChild.style.width = energy * 10 + '%';
+    handStyle();
+  }
+  let seconds = Math.max(0, Math.ceil((a.t >= 180 ? 300 : 180) - a.t));
+  $('clock').textContent =
+    (a.t >= 180 ? 'OT ' : '') +
+    Math.floor(seconds / 60) +
+    ':' +
+    String(seconds % 60).padStart(2, '0') +
+    (a.t >= 270 ? ' ×3' : a.t >= 120 ? ' ×2' : '');
+  $('net').textContent = game
+    ? 'Practice • AI'
+    : (seat < 0 ? 'Watch' : seat % 2 ? 'Red' : 'Blue') +
+      ' · ' +
+      (m.online?.includes(false)
+        ? 'Player offline'
+        : latency
+          ? latency + ' ms'
+          : 'Live');
+  if (a.end && !prev?.end) {
+    let win = a.end.w === seat % 2,
+      draw = a.end.w < 0;
+    if (game && a.t >= 20 && Object.keys(game.p[0].used).length) {
+      reward(local, game.p[0], win, false, draw);
+      write('solo', local);
+    }
+    resultPending = true;
+    showAt =
+      performance.now() + (a.fx.some((e) => e.k === 'ruin') ? 1560 : 850);
+    sound(draw || seat < 0 ? 'done' : win ? 'victory' : 'defeat');
+  }
+}
+function results() {
+  resultPending = false;
+  let a = state,
+    win = a.end.w === seat % 2,
+    draw = a.end.w < 0;
+  overlay.className = win && !draw && seat >= 0 ? 'won' : 'lost';
+  overlay.hidden = false;
+  overlay.innerHTML = `<div class="panel thin stack"><center class=eyebrow>${Math.floor(a.t / 60)}m ${Math.floor(a.t % 60)}s · Match complete</center><center><h2 class=gold>${draw ? 'Draw' : seat < 0 ? (a.end.w ? 'Red wins' : 'Blue wins') : win ? 'Victory!' : 'Defeat'}</h2></center>
+ ${a.score.map((s, i) => `<div class="block row"><b>${i ? 'Red' : 'Blue'}</b> ${Math.floor(s / 100000)} ${Math.floor(s/100000)===1?"tower":"towers"} · ${s % 100000} HP<small style="width:100%">${a.summary[i].cards} ${a.summary[i].cards===1?"card":"cards"} · ${a.summary[i].energy} energy · ${a.summary[i].damage} tower damage</small></div>`).join('')}
+ ${seat < 0 ? '' : `<p>${a.t < 20 ? 'Short match · No rewards' : 'Balance · ' + P().gold + ' gold · ' + P().gems + ' gems · ' + P().xp + ' XP'}</p><button class=primary onclick="rematch()">${game || room?.list.length === room?.size ? 'Rematch' : 'New room'}</button>`}
+ <button onclick="leaveRoom()">Main menu</button></div>`;
+}
+function rematch() {
+  if (game) return practice();
+  if (!room || room.list.length < room.size) {
+    leaveRoom();
+    return friends();
+  }
+  stop();
+  lobby();
+  send({ a: 'ready' });
+}
+function exitMatch() {
+  if (!state) return;
+  if (!state.end && seat >= 0) {
+    if (!confirm('Concede this match?')) return;
+    if (game) {
+      game.finish(1);
+      sync();
+      return;
+    }
+    if (live) {
+      send({ a: 'concede' });
+      return;
+    }
+  }
+  leaveRoom();
+}
+function handStyle() {
+  [...$('hand').children].forEach((el, i) => {
+    el.classList.toggle('chosen', hand[i] === sel);
+    el.classList.toggle('dim', energy < C[hand[i]].cost);
+  });
+}
+function selectCard(i) {
+  if (!state || state.end || seat < 0) return;
+  sel = sel === hand[i] ? null : hand[i];
+  handStyle();
+  sound('select');
+  $('hint').textContent = sel
+    ? C[sel].name + ' · ' + C[sel].info
+    : 'Choose a card.';
+  aim = { x: 9, y: 17 };
+}
+function point(e) {
+  let r = fieldCanvas.getBoundingClientRect();
+  aim = {
+    x: (18 * (e.clientX - r.left)) / r.width,
+    y: (28 * (e.clientY - r.top)) / r.height,
+  };
+}
+fieldCanvas.onpointermove = point;
+fieldCanvas.onpointerdown = point;
+fieldCanvas.onpointerup = (e) => {
+  if (!state || state.end || !sel) return;
+  point(e);
+  if (aim.x < 0 || aim.x > 18 || aim.y < 0 || aim.y > 28) return;
+  let { x, y } = aim;
+  if (energy < C[sel].cost) return toast('Need ' + C[sel].cost + ' energy');
+  if (!C[sel].flags.includes('s') && y < 15)
+    return toast('Deploy on your side of the river');
+  if (game) {
+    if (!game.play(0, sel, x, y)) return toast('Move away from buildings');
+    sync();
+  } else send({ a: 'play', k: sel, x, y: seat % 2 ? 28 - y : y });
+  sel = null;
+  handStyle();
+  $('hint').textContent = 'Choose a card or press 1–4.';
+};
+window.onkeydown = (e) => {
+  if (!state || e.repeat) return;
+  if ('1234'.includes(e.key)) selectCard(+e.key - 1);
+  if (e.key === 'Escape') {
+    sel = null;
+    handStyle();
+  }
+};
+let skyTime = -1;
+function loop(now) {
+  let dt = Math.min(0.2, (now - last) / 1000);
+  last = now;
+  T = now / 1000;
+  music();
+  if (game && !state.end) {
+    acc += dt;
+    while (acc >= 0.05 && !game.end) {
+      acc -= 0.05;
+      if (game.t >= botTime) {
+        ai();
+        botTime = game.t + 0.8 + Math.random() * 1.4;
+      }
+      game.step();
+      sync();
+    }
+  }
+  if (state) {
+    if (state.end && !resultPending) {
+      requestAnimationFrame(loop);
+      return;
+    }
+    if (!live && !game) $('net').textContent = 'Reconnecting…';
+    if (resultPending && now >= showAt) results();
+    events = events.filter((e) => T - e.time < e.life);
+    ctx = fieldCanvas.getContext('2d');
+    render(
+      state,
+      prev,
+      clamp((now - received) / (game ? 50 : 80), 0, 1),
+      seat === 1 || seat === 3,
+      aim,
+      sel,
+      events,
+      theme(),
+      prefs.numbers,
+      prefs.shake,
+    );
+  } else if (T - skyTime > (screenName === 'home' ? 0.06 : 0.4)) {
+    skyTime = T;
+    let w = innerWidth,
+      h = innerHeight;
+    if (sky.width !== w || sky.height !== h) {
+      sky.width = w;
+      sky.height = h;
+    }
+    ctx = sky.getContext('2d');
+    if (w < h) {
+      let scale = Math.min(w / 725, h / 1100);
+      box(0, 0, w, h, '#3286b1');
+      at(
+        w * 0.5 - 1450 * 0.69 * scale,
+        h * 0.46 - 900 * 0.57 * scale,
+        scale,
+        () => landscape(1450, 900),
+      );
+    } else landscape(w, h);
+  }
+  requestAnimationFrame(loop);
+}
+if (invite) friends();
+else home();
+requestAnimationFrame(loop);
+
+</script></html>
